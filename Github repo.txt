@@ -3,7 +3,8 @@ admin id: ADMIN001
 password: Admin2024
 
 candidate portal 
-candidate id: POLL001
+candidate id: 1
+poll id: POLL001
 access code: candidate123
 
 voter portal
@@ -11,3 +12,4 @@ poll id: POLL001
 password: election2024
 
 Repo link: https://github.com/Priyanshii-2296/Voting-Website
+live link: https://priyanshii-2296.github.io/Voting-Website/
