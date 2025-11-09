@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidates - VoteUnity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Open Sans', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Montserrat', sans-serif; font-weight: 900; }
+        .gradient-bg { background: linear-gradient(135deg, rgba(8, 145, 178, 0.1) 0%, rgba(255, 255, 255, 1) 50%, rgba(217, 119, 6, 0.1) 100%); }
+    </style>
+</head>
+<body class="min-h-screen gradient-bg">
+    <!-- Navigation -->
+    <nav class="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-black text-gray-800">VoteUnity</h1>
+                        <p class="text-xs text-gray-600">Candidates</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="home.html" class="text-gray-600 hover:text-cyan-600 font-medium">Home</a>
+                    <a href="vote.html" class="bg-cyan-600 text-white px-4 py-2 rounded-lg hover:bg-cyan-700 transition-colors">Vote Now</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="py-16 px-4">
+        <div class="max-w-6xl mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl font-black text-gray-800 mb-4">Meet the Candidates</h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">Get to know the candidates and their platforms before making your choice</p>
+        </div>
+    </section>
+
+    <!-- Candidates Grid -->
+    <section class="py-8 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8" id="candidatesContainer">
+                <!-- Candidate 1 -->
+                <div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100">
+                    <div class="relative">
+                        <div class="h-48 bg-gradient-to-br from-blue-500 to-cyan-600 flex items-center justify-center">
+                            <div class="w-24 h-24 bg-white rounded-full flex items-center justify-center">
+                                <svg class="w-12 h-12 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 right-4 bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                            Candidate #1
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-black text-gray-800 mb-2">Alice Johnson</h3>
+                        <div class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold inline-block mb-4">
+                            Progressive Party
+                        </div>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            Focused on education reform and environmental protection. Alice brings 15 years of experience in public service and a vision for sustainable development.
+                        </p>
+                        
+                        <!-- Key Policies -->
+                        <div class="mb-6">
+                            <h4 class="font-bold text-gray-800 mb-3">Key Policies:</h4>
+                            <ul class="space-y-2">
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <svg class="w-4 h-4 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Education funding increase by 25%
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <svg class="w-4 h-4 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Renewable energy transition
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <svg class="w-4 h-4 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Healthcare accessibility improvements
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="flex space-x-3">
+                            <button onclick="selectCandidate(1)" class="flex-1 bg-blue-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                                Select Candidate
+                            </button>
+                            <button onclick="viewDetails(1)" class="px-4 py-3 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Candidate 2 -->
+                <div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100">
+                    <div class="relative">
+                        <div class="h-48 bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center">
+                            <div class="w-24 h-24 bg-white rounded-full flex items-center justify-center">
+                                <svg class="w-12 h-12 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 right-4 bg-amber-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                            Candidate #2
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-black text-gray-800 mb-2">Robert Smith</h3>
+                        <div class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-sm font-semibold inline-block mb-4">
+                            Unity Party
+                        </div>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            Advocating for economic growth and job creation. Robert has a strong background in business development and community organizing.
+                        </p>
+                        
+                        <!-- Key Policies -->
+                        <div class="mb-6">
+                            <h4 class="font-bold text-gray-800 mb-3">Key Policies:</h4>
+                            <ul class="space-y-2">
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <svg class="w-4 h-4 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Small business support programs
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <svg class="w-4 h-4 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Infrastructure modernization
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <svg class="w-4 h-4 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Job training initiatives
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="flex space-x-3">
+                            <button onclick="selectCandidate(2)" class="flex-1 bg-amber-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-amber-700 transition-colors">
+                                Select Candidate
+                            </button>
+                            <button onclick="viewDetails(2)" class="px-4 py-3 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-16 px-4 bg-white">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-black text-gray-800 mb-4">Ready to Make Your Choice?</h2>
+            <p class="text-xl text-gray-600 mb-8">Your vote matters. Take the next step in the democratic process.</p>
+            <a href="vote.html" class="inline-flex items-center bg-gradient-to-r from-cyan-600 to-blue-600 text-white px-8 py-4 rounded-lg font-semibold hover:from-cyan-700 hover:to-blue-700 transition-all duration-300 shadow-lg hover:shadow-xl">
+                Proceed to Vote
+                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <script>
+        function selectCandidate(candidateId) {
+            sessionStorage.setItem('selectedCandidate', candidateId);
+            window.location.href = 'vote.html';
+        }
+        
+        function viewDetails(candidateId) {
+            alert(`Detailed information for candidate ${candidateId} would be displayed here.`);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voter Feedback - VoteUnity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Open Sans', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Montserrat', sans-serif; font-weight: 900; }
+        .gradient-bg { background: linear-gradient(135deg, rgba(8, 145, 178, 0.1) 0%, rgba(255, 255, 255, 1) 50%, rgba(217, 119, 6, 0.1) 100%); }
+    </style>
+</head>
+<body class="min-h-screen gradient-bg">
+    <!-- Navigation -->
+    <nav class="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-amber-500 to-orange-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-black text-gray-800">VoteUnity</h1>
+                        <p class="text-xs text-gray-600">Voter Feedback</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="home.html" class="text-gray-600 hover:text-amber-600 font-medium">Dashboard</a>
+                    <a href="results.html" class="text-gray-600 hover:text-amber-600 font-medium">Results</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Feedback Header -->
+    <section class="py-16 px-4">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="w-20 h-20 bg-gradient-to-br from-purple-500 to-pink-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-2xl">
+                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                </svg>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-black text-gray-800 mb-4">Voter Feedback</h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">See what voters are saying about your campaign and policies</p>
+        </div>
+    </section>
+
+    <!-- Feedback Overview -->
+    <section class="py-8 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 text-center">
+                    <div class="text-3xl font-black text-blue-600 mb-2" id="totalFeedback">0</div>
+                    <div class="text-gray-600">Total Feedback</div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 text-center">
+                    <div class="text-3xl font-black text-green-600 mb-2" id="positiveFeedback">0</div>
+                    <div class="text-gray-600">Positive</div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 text-center">
+                    <div class="text-3xl font-black text-amber-600 mb-2" id="averageRating">0.0</div>
+                    <div class="text-gray-600">Avg Rating</div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 text-center">
+                    <div class="text-3xl font-black text-purple-600 mb-2" id="responseRate">0%</div>
+                    <div class="text-gray-600">Response Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feedback List -->
+    <section class="py-8 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-black text-gray-800">Recent Feedback</h2>
+                <div class="flex space-x-4">
+                    <select id="filterType" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500">
+                        <option value="all">All Feedback</option>
+                        <option value="compliment">Compliments</option>
+                        <option value="suggestion">Suggestions</option>
+                        <option value="complaint">Complaints</option>
+                        <option value="feature">Feature Requests</option>
+                    </select>
+                    <select id="sortBy" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="rating">Highest Rating</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="space-y-6" id="feedbackContainer">
+                <!-- Feedback items will be populated by JavaScript -->
+            </div>
+
+            <!-- No Feedback State -->
+            <div id="noFeedback" class="hidden text-center py-16">
+                <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-gray-600 mb-2">No Feedback Yet</h3>
+                <p class="text-gray-500">Voters haven't submitted feedback for your campaign yet. Keep engaging with your audience!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Engagement Tips -->
+    <section class="py-16 px-4 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-black text-center text-gray-800 mb-12">Engagement Tips</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-blue-50 border border-blue-200 rounded-2xl p-6">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a2 2 0 01-2-2v-6a2 2 0 012-2h8z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-black text-blue-800 mb-3">Respond Promptly</h3>
+                    <p class="text-blue-700">Quick responses to voter feedback show that you value their input and are actively engaged with your constituency.</p>
+                </div>
+
+                <div class="bg-green-50 border border-green-200 rounded-2xl p-6">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-black text-green-800 mb-3">Show Appreciation</h3>
+                    <p class="text-green-700">Thank voters for their feedback, even if it's critical. This demonstrates humility and openness to improvement.</p>
+                </div>
+
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6">
+                    <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-black text-amber-800 mb-3">Address Concerns</h3>
+                    <p class="text-amber-700">Use feedback to identify common concerns and address them in your campaign messaging and policy positions.</p>
+                </div>
+
+                <div class="bg-purple-50 border border-purple-200 rounded-2xl p-6">
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-black text-purple-800 mb-3">Take Action</h3>
+                    <p class="text-purple-700">When possible, implement suggestions from voters and let them know how their feedback influenced your campaign.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadFeedback();
+            
+            // Add event listeners for filters
+            document.getElementById('filterType').addEventListener('change', loadFeedback);
+            document.getElementById('sortBy').addEventListener('change', loadFeedback);
+        });
+
+        function loadFeedback() {
+            const candidateId = sessionStorage.getItem('candidateId') || '1';
+            const feedback = JSON.parse(localStorage.getItem('feedback') || '[]');
+            const filterType = document.getElementById('filterType').value;
+            const sortBy = document.getElementById('sortBy').value;
+            
+            // Filter feedback (for demo, we'll show all feedback as if it's for this candidate)
+            let filteredFeedback = feedback;
+            
+            if (filterType !== 'all') {
+                filteredFeedback = feedback.filter(f => f.type === filterType);
+            }
+            
+            // Sort feedback
+            filteredFeedback.sort((a, b) => {
+                switch (sortBy) {
+                    case 'newest':
+                        return new Date(b.timestamp) - new Date(a.timestamp);
+                    case 'oldest':
+                        return new Date(a.timestamp) - new Date(b.timestamp);
+                    case 'rating':
+                        return (b.rating || 0) - (a.rating || 0);
+                    default:
+                        return 0;
+                }
+            });
+            
+            // Update statistics
+            updateFeedbackStats(feedback);
+            
+            // Display feedback
+            displayFeedback(filteredFeedback);
+        }
+
+        function updateFeedbackStats(feedback) {
+            const totalFeedback = feedback.length;
+            const positiveFeedback = feedback.filter(f => f.type === 'compliment' || (f.rating && f.rating >= 4)).length;
+            const averageRating = feedback.length > 0 
+                ? (feedback.reduce((sum, f) => sum + (f.rating || 0), 0) / feedback.length).toFixed(1)
+                : '0.0';
+            const responseRate = Math.min(100, Math.round((positiveFeedback / Math.max(1, totalFeedback)) * 100));
+            
+            document.getElementById('totalFeedback').textContent = totalFeedback;
+            document.getElementById('positiveFeedback').textContent = positiveFeedback;
+            document.getElementById('averageRating').textContent = averageRating;
+            document.getElementById('responseRate').textContent = responseRate + '%';
+        }
+
+        function displayFeedback(feedback) {
+            const container = document.getElementById('feedbackContainer');
+            const noFeedbackDiv = document.getElementById('noFeedback');
+            
+            if (feedback.length === 0) {
+                container.innerHTML = '';
+                noFeedbackDiv.classList.remove('hidden');
+                return;
+            }
+            
+            noFeedbackDiv.classList.add('hidden');
+            container.innerHTML = '';
+            
+            feedback.forEach(item => {
+                const feedbackDiv = document.createElement('div');
+                feedbackDiv.className = 'bg-white rounded-2xl shadow-lg p-6 border border-gray-100';
+                
+                const typeColors = {
+                    'compliment': 'green',
+                    'suggestion': 'blue',
+                    'complaint': 'red',
+                    'feature': 'purple',
+                    'bug': 'orange'
+                };
+                
+                const typeColor = typeColors[item.type] || 'gray';
+                const stars = item.rating ? '★'.repeat(item.rating) + '☆'.repeat(5 - item.rating) : '';
+                
+                feedbackDiv.innerHTML = `
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-${typeColor}-100 rounded-full flex items-center justify-center">
+                                <svg class="w-5 h-5 text-${typeColor}-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-800">${item.subject || 'Feedback'}</h3>
+                                <div class="flex items-center space-x-2">
+                                    <span class="bg-${typeColor}-100 text-${typeColor}-800 px-2 py-1 rounded-full text-xs font-semibold capitalize">${item.type}</span>
+                                    ${stars ? `<span class="text-yellow-400 text-sm">${stars}</span>` : ''}
+                                </div>
+                            </div>
+                        </div>
+                        <span class="text-gray-500 text-sm">${new Date(item.timestamp).toLocaleDateString()}</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">${item.message}</p>
+                    ${!item.anonymous && item.email ? `<p class="text-gray-500 text-sm">From: ${item.email}</p>` : '<p class="text-gray-500 text-sm">Anonymous feedback</p>'}
+                    <div class="mt-4 pt-4 border-t border-gray-100">
+                        <button onclick="respondToFeedback('${item.timestamp}')" class="bg-amber-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-amber-700 transition-colors mr-2">
+                            Respond
+                        </button>
+                        <button onclick="markAsRead('${item.timestamp}')" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg font-medium hover:bg-gray-300 transition-colors">
+                            Mark as Read
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(feedbackDiv);
+            });
+        }
+
+        function respondToFeedback(timestamp) {
+            alert(`Response feature would open for feedback from ${new Date(timestamp).toLocaleString()}`);
+        }
+
+        function markAsRead(timestamp) {
+            alert(`Feedback from ${new Date(timestamp).toLocaleString()} marked as read`);
+        }
+    </script>
+</body>
+</html>

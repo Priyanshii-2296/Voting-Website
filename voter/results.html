@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poll Results - VoteUnity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Open Sans', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Montserrat', sans-serif; font-weight: 900; }
+        .gradient-bg { background: linear-gradient(135deg, rgba(8, 145, 178, 0.1) 0%, rgba(255, 255, 255, 1) 50%, rgba(217, 119, 6, 0.1) 100%); }
+    </style>
+</head>
+<body class="min-h-screen gradient-bg">
+    <!-- Navigation -->
+    <nav class="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-black text-gray-800">VoteUnity</h1>
+                        <p class="text-xs text-gray-600">Results</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="home.html" class="text-gray-600 hover:text-cyan-600 font-medium">Home</a>
+                    <a href="feedback.html" class="text-gray-600 hover:text-cyan-600 font-medium"></a>
+
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Results Header -->
+    <section class="py-16 px-4">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="w-20 h-20 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-2xl">
+                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                </svg>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-black text-gray-800 mb-4">Poll Results</h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">Live results from the Presidential Election 2024</p>
+        </div>
+    </section>
+
+    <!-- Poll Status -->
+    <section class="py-8 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-lg p-8 mb-8 border border-gray-100">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h2 class="text-2xl font-black text-gray-800">Presidential Election 2024</h2>
+                        <p class="text-gray-600">Current voting statistics and results</p>
+                    </div>
+                    <div class="bg-green-100 text-green-800 px-4 py-2 rounded-full font-semibold">
+                        Active
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="text-center">
+                        <div class="text-3xl font-black text-cyan-600 mb-2" id="totalVotes">0</div>
+                        <div class="text-gray-600">Total Votes</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-black text-amber-600 mb-2">2</div>
+                        <div class="text-gray-600">Candidates</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-black text-green-600 mb-2" id="turnoutRate">0%</div>
+                        <div class="text-gray-600">Turnout Rate</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-black text-purple-600 mb-2">7</div>
+                        <div class="text-gray-600">Days Left</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Chart -->
+    <section class="py-8 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Candidate Results -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
+                    <h3 class="text-2xl font-black text-gray-800 mb-6">Candidate Results</h3>
+                    <div class="space-y-6" id="candidateResults">
+                        <!-- Results will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Visual Chart -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
+                    <h3 class="text-2xl font-black text-gray-800 mb-6">Vote Distribution</h3>
+                    <div class="space-y-4">
+                        <!-- Alice Johnson -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-semibold text-gray-800">Alice Johnson</span>
+                                <span class="text-blue-600 font-bold" id="alice-percentage">0%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-4">
+                                <div class="bg-gradient-to-r from-blue-500 to-cyan-600 h-4 rounded-full transition-all duration-1000" id="alice-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Robert Smith -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-semibold text-gray-800">Robert Smith</span>
+                                <span class="text-amber-600 font-bold" id="robert-percentage">0%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-4">
+                                <div class="bg-gradient-to-r from-amber-500 to-orange-600 h-4 rounded-full transition-all duration-1000" id="robert-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Leading Candidate -->
+                    <div class="mt-8 p-6 bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl border border-green-200">
+                        <h4 class="font-bold text-green-800 mb-2">Currently Leading</h4>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-bold text-gray-800" id="leadingCandidate">No votes yet</div>
+                                <div class="text-sm text-gray-600" id="leadingMargin">Waiting for votes...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Historical Data -->
+    <section class="py-16 px-4 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-black text-center text-gray-800 mb-12">Voting Timeline</h2>
+            <div class="space-y-6">
+                <div class="flex items-center space-x-4 p-6 bg-gray-50 rounded-xl">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-gray-800">Poll Started</h3>
+                        <p class="text-gray-600">December 1, 2024 - Voting officially began</p>
+                    </div>
+                    <div class="text-blue-600 font-semibold">Day 1</div>
+                </div>
+
+                <div class="flex items-center space-x-4 p-6 bg-green-50 rounded-xl">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                        <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-gray-800">Current Status</h3>
+                        <p class="text-gray-600">Voting is active - <span id="currentVotes">0</span> votes cast so far</p>
+                    </div>
+                    <div class="text-green-600 font-semibold">Active</div>
+                </div>
+
+                <div class="flex items-center space-x-4 p-6 bg-gray-100 rounded-xl opacity-60">
+                    <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center">
+                        <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-gray-600">Final Results</h3>
+                        <p class="text-gray-500">December 31, 2024 - Results will be finalized</p>
+                    </div>
+                    <div class="text-gray-500 font-semibold">Pending</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const candidates = {
+            1: { name: 'Alice Johnson', party: 'Progressive Party', color: 'blue' },
+            2: { name: 'Robert Smith', party: 'Unity Party', color: 'amber' }
+        };
+
+        function loadResults() {
+            const votes = JSON.parse(localStorage.getItem('votes') || '[]');
+            const pollId = sessionStorage.getItem('currentPoll');
+            const pollVotes = votes.filter(vote => vote.pollId === pollId);
+            
+            // Calculate vote counts
+            const voteCounts = { 1: 0, 2: 0 };
+            pollVotes.forEach(vote => {
+                voteCounts[vote.candidateId] = (voteCounts[vote.candidateId] || 0) + 1;
+            });
+            
+            const totalVotes = pollVotes.length;
+            
+            // Update total votes
+            document.getElementById('totalVotes').textContent = totalVotes;
+            document.getElementById('currentVotes').textContent = totalVotes;
+            
+            // Calculate turnout (assuming 1000 registered voters)
+            const turnoutRate = Math.round((totalVotes / 1000) * 100);
+            document.getElementById('turnoutRate').textContent = turnoutRate + '%';
+            
+            // Update candidate results
+            updateCandidateResults(voteCounts, totalVotes);
+            updateVisualChart(voteCounts, totalVotes);
+            updateLeadingCandidate(voteCounts, totalVotes);
+        }
+
+        function updateCandidateResults(voteCounts, totalVotes) {
+            const container = document.getElementById('candidateResults');
+            container.innerHTML = '';
+            
+            Object.keys(candidates).forEach(candidateId => {
+                const candidate = candidates[candidateId];
+                const votes = voteCounts[candidateId] || 0;
+                const percentage = totalVotes > 0 ? Math.round((votes / totalVotes) * 100) : 0;
+                
+                const resultDiv = document.createElement('div');
+                resultDiv.className = 'flex items-center justify-between p-4 bg-gray-50 rounded-xl';
+                resultDiv.innerHTML = `
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-${candidate.color}-500 to-${candidate.color}-600 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">${candidate.name}</h4>
+                            <p class="text-${candidate.color}-600 text-sm">${candidate.party}</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-2xl font-black text-gray-800">${votes}</div>
+                        <div class="text-${candidate.color}-600 font-semibold">${percentage}%</div>
+                    </div>
+                `;
+                container.appendChild(resultDiv);
+            });
+        }
+
+        function updateVisualChart(voteCounts, totalVotes) {
+            Object.keys(candidates).forEach(candidateId => {
+                const candidate = candidates[candidateId];
+                const votes = voteCounts[candidateId] || 0;
+                const percentage = totalVotes > 0 ? Math.round((votes / totalVotes) * 100) : 0;
+                
+                const percentageElement = document.getElementById(`${candidate.name.split(' ')[0].toLowerCase()}-percentage`);
+                const barElement = document.getElementById(`${candidate.name.split(' ')[0].toLowerCase()}-bar`);
+                
+                if (percentageElement && barElement) {
+                    percentageElement.textContent = percentage + '%';
+                    setTimeout(() => {
+                        barElement.style.width = percentage + '%';
+                    }, 500);
+                }
+            });
+        }
+
+        function updateLeadingCandidate(voteCounts, totalVotes) {
+            if (totalVotes === 0) return;
+            
+            let leadingId = null;
+            let maxVotes = 0;
+            
+            Object.keys(voteCounts).forEach(candidateId => {
+                if (voteCounts[candidateId] > maxVotes) {
+                    maxVotes = voteCounts[candidateId];
+                    leadingId = candidateId;
+                }
+            });
+            
+            if (leadingId) {
+                const leadingCandidate = candidates[leadingId];
+                const percentage = Math.round((maxVotes / totalVotes) * 100);
+                
+                document.getElementById('leadingCandidate').textContent = leadingCandidate.name;
+                document.getElementById('leadingMargin').textContent = `Leading with ${percentage}% (${maxVotes} votes)`;
+            }
+        }
+
+        // Load results on page load
+        document.addEventListener('DOMContentLoaded', loadResults);
+        
+        // Refresh results every 30 seconds
+        setInterval(loadResults, 30000);
+    </script>
+</body>
+</html>

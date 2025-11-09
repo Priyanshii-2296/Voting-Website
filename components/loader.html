@@ -1,0 +1,68 @@
+<!-- Shared Loader Component -->
+<!-- Usage: Include this div in your HTML and reference it in JavaScript with: const pageLoader = document.getElementById('pageLoader'); -->
+<div id="pageLoader" style="
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.1);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;">
+    <div class="loader">
+        <div class="circle one"></div>
+        <div class="circle two"></div>
+        <div class="circle three"></div>
+    </div>
+</div>
+
+<style>
+    .loader {
+        position: relative;
+        width: 150px;
+        height: 150px;
+    }
+
+    .circle {
+        position: absolute;
+        border: 3px solid transparent;
+        border-top-color: hsl(214, 85%, 24%);
+        border-radius: 50%;
+        animation: rotate linear infinite;
+    }
+
+    .circle.one {
+        height: 50px;
+        width: 50px;
+        top: 50px;
+        left: 50px;
+        animation-duration: 0.85s;
+    }
+
+    .circle.two {
+        height: 75px;
+        width: 75px;
+        top: 38px;
+        left: 38px;
+        animation-duration: 0.95s;
+    }
+
+    .circle.three {
+        height: 100px;
+        width: 100px;
+        top: 25px;
+        left: 25px;
+        animation-duration: 1.05s;
+    }
+
+    @keyframes rotate {
+        from {
+            transform: rotateZ(360deg);
+        }
+        to {
+            transform: rotateZ(0deg);
+        }
+    }
+</style>

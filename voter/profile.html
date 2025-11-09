@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voter Profile - VoteUnity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Open Sans', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Montserrat', sans-serif; font-weight: 900; }
+        .gradient-bg { background: linear-gradient(135deg, rgba(8, 145, 178, 0.1) 0%, rgba(255, 255, 255, 1) 50%, rgba(217, 119, 6, 0.1) 100%); }
+    </style>
+</head>
+<body class="min-h-screen gradient-bg">
+    <!-- Navigation -->
+    <nav class="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-black text-gray-800">VoteUnity</h1>
+                        <p class="text-xs text-gray-600">Profile</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="home.html" class="text-gray-600 hover:text-cyan-600 font-medium">Home</a>
+                    <a href="../index.html" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition-colors">Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Section -->
+    <section class="py-16 px-4">
+        <div class="max-w-4xl mx-auto">
+            <!-- Profile Header -->
+            <div class="bg-white rounded-2xl shadow-lg p-8 mb-8 border border-gray-100">
+                <div class="flex items-center space-x-6">
+                    <div class="w-24 h-24 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-full flex items-center justify-center">
+                        <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                    </div>
+                    <div class="flex-1">
+                        <h1 class="text-3xl font-black text-gray-800 mb-2">Voter Profile</h1>
+                        <p class="text-gray-600 mb-4">Manage your voting information and preferences</p>
+                        <div class="flex items-center space-x-4">
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">Active Voter</span>
+                            <span class="text-gray-500 text-sm" id="memberSince">Member since 2024</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Profile Information -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
+                        <h2 class="text-2xl font-black text-gray-800 mb-6">Personal Information</h2>
+                        
+                        <form id="profileForm" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="voterId" class="block text-sm font-semibold text-gray-700 mb-2">Voter ID</label>
+                                    <input type="text" id="voterId" name="voterId" readonly
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-50 text-gray-600"
+                                           placeholder="Loading...">
+                                </div>
+                                <div>
+                                    <label for="pollId" class="block text-sm font-semibold text-gray-700 mb-2">Current Poll</label>
+                                    <input type="text" id="pollId" name="pollId" readonly
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-50 text-gray-600"
+                                           placeholder="Loading...">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+                                <input type="email" id="email" name="email"
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+                                       placeholder="Enter your email">
+                            </div>
+
+                            <div>
+                                <label for="phone" class="block text-sm font-semibold text-gray-700 mb-2">Phone Number</label>
+                                <input type="tel" id="phone" name="phone"
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+                                       placeholder="Enter your phone number">
+                            </div>
+
+                            <div>
+                                <label for="notifications" class="flex items-center space-x-3">
+                                    <input type="checkbox" id="notifications" name="notifications" class="w-5 h-5 text-cyan-600 rounded">
+                                    <span class="text-gray-700 font-medium">Receive email notifications about poll updates</span>
+                                </label>
+                            </div>
+
+                            <button type="submit" class="w-full bg-cyan-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-cyan-700 transition-colors">
+                                Update Profile
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Voting History & Stats -->
+                <div class="space-y-8">
+                    <!-- Voting Status -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+                        <h3 class="text-xl font-black text-gray-800 mb-4">Voting Status</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Current Poll:</span>
+                                <span class="font-semibold text-gray-800">POLL001</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Vote Status:</span>
+                                <span id="voteStatus" class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-semibold">Pending</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Poll Ends:</span>
+                                <span class="font-semibold text-gray-800">Dec 31, 2024</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+                        <h3 class="text-xl font-black text-gray-800 mb-4">Quick Actions</h3>
+                        <div class="space-y-3">
+                            <a href="candidates.html" class="block w-full bg-blue-50 text-blue-700 py-3 px-4 rounded-lg font-medium hover:bg-blue-100 transition-colors text-center">
+                                View Candidates
+                            </a>
+                            <a href="vote.html" id="voteButton" class="block w-full bg-cyan-600 text-white py-3 px-4 rounded-lg font-medium hover:bg-cyan-700 transition-colors text-center">
+                                Cast Your Vote
+                            </a>
+                            <a href="results.html" class="block w-full bg-green-50 text-green-700 py-3 px-4 rounded-lg font-medium hover:bg-green-100 transition-colors text-center">
+                                View Results
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Security -->
+                    <div class="bg-blue-50 border border-blue-200 rounded-2xl p-6">
+                        <div class="flex items-start">
+                            <svg class="w-6 h-6 text-blue-600 mt-1 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                            </svg>
+                            <div>
+                                <h4 class="font-bold text-blue-800 mb-2">Security Notice</h4>
+                                <p class="text-sm text-blue-700">Your voting data is encrypted and secure. We never share your personal information or voting choices.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load profile data
+            const voterId = sessionStorage.getItem('voterId');
+            const pollId = sessionStorage.getItem('currentPoll');
+            
+            document.getElementById('voterId').value = voterId || 'Not set';
+            document.getElementById('pollId').value = pollId || 'Not set';
+            
+            // Check voting status
+            const hasVoted = sessionStorage.getItem('hasVoted') === 'true';
+            const statusElement = document.getElementById('voteStatus');
+            const voteButton = document.getElementById('voteButton');
+            
+            if (hasVoted) {
+                statusElement.textContent = 'Voted';
+                statusElement.className = 'bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold';
+                voteButton.classList.add('opacity-50', 'cursor-not-allowed');
+                voteButton.onclick = (e) => {
+                    e.preventDefault();
+                    alert('You have already voted in this poll.');
+                };
+            }
+            
+            // Load saved profile data
+            const savedProfile = JSON.parse(localStorage.getItem('voterProfile') || '{}');
+            if (savedProfile.email) document.getElementById('email').value = savedProfile.email;
+            if (savedProfile.phone) document.getElementById('phone').value = savedProfile.phone;
+            if (savedProfile.notifications) document.getElementById('notifications').checked = savedProfile.notifications;
+        });
+
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const profileData = {
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                notifications: document.getElementById('notifications').checked,
+                lastUpdated: new Date().toISOString()
+            };
+            
+            localStorage.setItem('voterProfile', JSON.stringify(profileData));
+            
+            // Show success message
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-green-500 text-white p-4 rounded-lg shadow-lg z-50';
+            notification.textContent = 'Profile updated successfully!';
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        });
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                sessionStorage.clear();
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+</body>
+</html>

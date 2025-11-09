@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Candidates - Admin Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Open Sans', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Montserrat', sans-serif; font-weight: 900; }
+        .gradient-bg { background: linear-gradient(135deg, rgba(8, 145, 178, 0.1) 0%, rgba(255, 255, 255, 1) 50%, rgba(217, 119, 6, 0.1) 100%); }
+    </style>
+</head>
+<body class="min-h-screen gradient-bg">
+    <!-- Navigation -->
+    <nav class="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- standardized header height to h-20 for consistency -->
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-red-500 to-pink-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-2.573 1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-black text-gray-800">VoteUnity</h1>
+                        <p class="text-xs text-gray-600">Admin Portal</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="home.html" class="text-blue-600 hover:text-blue-800 font-medium">← Back to Dashboard</a>
+                    <span class="text-gray-600 font-medium" id="adminName">Admin User</span>
+                    <button onclick="logout()" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition-colors">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="py-12 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h1 class="text-4xl font-black text-gray-800 mb-2">Manage Candidates</h1>
+                    <p class="text-gray-600">Add, edit, and approve candidate profiles</p>
+                </div>
+                <button onclick="showAddCandidateModal()" class="bg-amber-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-amber-700 transition-colors">
+                    <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                    </svg>
+                    Add New Candidate
+                </button>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="bg-white rounded-xl p-6 shadow-lg mb-8">
+                <div class="flex flex-col md:flex-row gap-4">
+                    <div class="flex-1">
+                        <input type="text" id="searchCandidates" placeholder="Search candidates by name, party, or position..." 
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                    </div>
+                    <div class="flex gap-2">
+                        <select id="statusFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500">
+                            <option value="">All Status</option>
+                            <option value="approved">Approved</option>
+                            <option value="pending">Pending</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                        <select id="partyFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500">
+                            <option value="">All Parties</option>
+                            <option value="democratic">Democratic Party</option>
+                            <option value="republican">Republican Party</option>
+                            <option value="independent">Independent</option>
+                        </select>
+                        <button onclick="exportCandidates()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                            Export
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Candidates Table -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden mb-8">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Photo</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Name</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Position</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Party</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Age</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Contact</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Status</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="candidatesTableBody" class="divide-y divide-gray-200">
+                            <!-- Candidates will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex justify-between items-center">
+                <div class="text-gray-600" id="candidatesCount">Showing 1-10 of 4 candidates</div>
+                <div class="flex gap-2">
+                    <!-- Add disabled state and proper styling for pagination buttons -->
+                    <button id="prevBtn" onclick="previousPage()" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white">Previous</button>
+                    <span class="px-4 py-2 bg-amber-600 text-white rounded-lg" id="currentPage">1</span>
+                    <button id="nextBtn" onclick="nextPage()" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white">Next</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add/Edit Candidate Modal -->
+    <div id="candidateModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <h3 class="text-2xl font-black text-gray-800 mb-6" id="modalTitle">Add New Candidate</h3>
+            <form id="candidateForm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                        <input type="text" id="candidateName" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Party Affiliation</label>
+                        <select id="candidateParty" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500">
+                            <option value="">Select Party</option>
+                            <option value="democratic">Democratic Party</option>
+                            <option value="republican">Republican Party</option>
+                            <option value="independent">Independent</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Position</label>
+                        <input type="text" id="candidatePosition" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" id="candidateEmail" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                        <input type="tel" id="candidatePhone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Age</label>
+                        <input type="number" id="candidateAge" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Biography</label>
+                        <textarea id="candidateBio" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500"></textarea>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Campaign Platform</label>
+                        <textarea id="candidatePlatform" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
+                        <select id="candidateStatus" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500">
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Profile Image URL</label>
+                        <input type="url" id="candidateImage" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500">
+                    </div>
+                </div>
+                <div class="flex gap-4 mt-6">
+                    <button type="button" onclick="hideCandidateModal()" class="flex-1 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">Cancel</button>
+                    <button type="submit" class="flex-1 bg-amber-600 text-white px-4 py-2 rounded-lg hover:bg-amber-700">Save Candidate</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let currentPageNum = 1;
+        const candidatesPerPage = 10;
+        let allCandidates = [];
+        let filteredCandidates = [];
+
+        // Demo candidate data
+        const demoCandidates = [
+            {
+                id: 'C001',
+                name: 'John Smith',
+                party: 'democratic',
+                position: 'Mayor',
+                email: 'john.smith@campaign.com',
+                phone: '+1-555-0101',
+                age: 45,
+                bio: 'Experienced politician with 15 years in public service.',
+                platform: 'Focus on education, healthcare, and infrastructure.',
+                status: 'approved',
+                image: 'https://static.vecteezy.com/system/resources/previews/024/183/525/original/avatar-of-a-man-portrait-of-a-young-guy-illustration-of-male-character-in-modern-color-style-vector.jpg',
+                regDate: '2024-01-10'
+            },
+            {
+                id: 'C002',
+                name: 'Sarah Johnson',
+                party: 'republican',
+                position: 'Mayor',
+                email: 'sarah.j@campaign.com',
+                phone: '+1-555-0102',
+                age: 38,
+                bio: 'Business leader with strong economic background.',
+                platform: 'Economic growth, tax reduction, and job creation.',
+                status: 'approved',
+                image: 'https://static.vecteezy.com/system/resources/previews/009/398/577/original/man-avatar-clipart-illustration-free-png.png',
+                regDate: '2024-01-12'
+            },
+            {
+                id: 'C003',
+                name: 'Mike Davis',
+                party: 'independent',
+                position: 'City Council',
+                email: 'mike.davis@campaign.com',
+                phone: '+1-555-0103',
+                age: 42,
+                bio: 'Community activist and environmental advocate.',
+                platform: 'Environmental protection and community development.',
+                status: 'pending',
+                image: 'https://static.vecteezy.com/system/resources/previews/024/183/538/original/male-avatar-portrait-of-a-business-man-in-a-suit-illustration-of-male-character-in-modern-color-style-vector.jpg',
+                regDate: '2024-01-15'
+            },
+            {
+                id: 'C004',
+                name: 'Emily Brown',
+                party: 'democratic',
+                position: 'City Council',
+                email: 'emily.brown@campaign.com',
+                phone: '+1-555-0104',
+                age: 35,
+                bio: 'Young professional focused on technology and innovation.',
+                platform: 'Digital transformation and smart city initiatives.',
+                status: 'approved',
+                image: 'https://png.pngtree.com/png-vector/20231019/ourlarge/pngtree-user-profile-avatar-png-image_10211467.png',
+                regDate: '2024-01-18'
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const adminName = sessionStorage.getItem('userName') || 'Admin User';
+            document.getElementById('adminName').textContent = adminName;
+            
+            allCandidates = demoCandidates;
+            filteredCandidates = [...allCandidates];
+            loadCandidates();
+            
+            // Search functionality
+            document.getElementById('searchCandidates').addEventListener('input', filterCandidates);
+            document.getElementById('statusFilter').addEventListener('change', filterCandidates);
+            document.getElementById('partyFilter').addEventListener('change', filterCandidates);
+            
+            // Form submission
+            document.getElementById('candidateForm').addEventListener('submit', handleCandidateSubmit);
+        });
+
+        function loadCandidates() {
+            const tbody = document.getElementById('candidatesTableBody');
+            const startIndex = (currentPageNum - 1) * candidatesPerPage;
+            const endIndex = startIndex + candidatesPerPage;
+            const pageCandidates = filteredCandidates.slice(startIndex, endIndex);
+            
+            tbody.innerHTML = pageCandidates.map(candidate => `
+                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4">
+<img src="${candidate.image}" class="w-14 h-14 sm:w-16 sm:h-16 md:w-24 md:h-24 lg:w-28 lg:h-28 rounded-full object-cover">
+                    </td>
+                    <td class="px-6 py-4 text-sm text-gray-900 font-medium">${candidate.name}</td>
+                    <td class="px-6 py-4 text-sm text-gray-900">${candidate.position}</td>
+                    <td class="px-6 py-4 text-sm text-gray-900">${getPartyName(candidate.party)}</td>
+                    <td class="px-6 py-4 text-sm text-gray-900">${candidate.age}</td>
+                    <td class="px-6 py-4 text-sm text-gray-900">
+                        <div>${candidate.email}</div>
+                        <div class="text-gray-500">${candidate.phone}</div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="px-2 py-1 text-xs rounded-full ${getStatusClass(candidate.status)}">${candidate.status}</span>
+                    </td>
+                    <td class="px-6 py-4 text-sm">
+                        <div class="flex gap-2">
+                            <button onclick="editCandidate('${candidate.id}')" class="text-blue-600 hover:text-blue-800">Edit</button>
+                            <button onclick="deleteCandidate('${candidate.id}')" class="text-red-600 hover:text-red-800">Delete</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+            
+            updatePaginationInfo();
+        }
+
+        function getStatusClass(status) {
+            switch(status) {
+                case 'approved': return 'bg-green-100 text-green-800';
+                case 'pending': return 'bg-yellow-100 text-yellow-800';
+                case 'rejected': return 'bg-red-100 text-red-800';
+                default: return 'bg-gray-100 text-gray-800';
+            }
+        }
+
+        function getPartyName(party) {
+            switch(party) {
+                case 'democratic': return 'Democratic Party';
+                case 'republican': return 'Republican Party';
+                case 'independent': return 'Independent';
+                default: return party;
+            }
+        }
+
+        function filterCandidates() {
+            const searchTerm = document.getElementById('searchCandidates').value.toLowerCase();
+            const statusFilter = document.getElementById('statusFilter').value;
+            const partyFilter = document.getElementById('partyFilter').value;
+            
+            filteredCandidates = allCandidates.filter(candidate => {
+                const matchesSearch = candidate.name.toLowerCase().includes(searchTerm) || 
+                                    candidate.position.toLowerCase().includes(searchTerm) ||
+                                    candidate.party.toLowerCase().includes(searchTerm);
+                const matchesStatus = !statusFilter || candidate.status === statusFilter;
+                const matchesParty = !partyFilter || candidate.party === partyFilter;
+                return matchesSearch && matchesStatus && matchesParty;
+            });
+            
+            currentPageNum = 1;
+            loadCandidates();
+        }
+
+        function updatePaginationInfo() {
+            const startIndex = (currentPageNum - 1) * candidatesPerPage + 1;
+            const endIndex = Math.min(currentPageNum * candidatesPerPage, filteredCandidates.length);
+            document.getElementById('candidatesCount').textContent = `Showing ${startIndex}-${endIndex} of ${filteredCandidates.length} candidates`;
+            document.getElementById('currentPage').textContent = currentPageNum;
+            
+            const maxPages = Math.ceil(filteredCandidates.length / candidatesPerPage);
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            prevBtn.disabled = currentPageNum <= 1;
+            nextBtn.disabled = currentPageNum >= maxPages;
+        }
+
+        function previousPage() {
+            if (currentPageNum > 1) {
+                currentPageNum--;
+                loadCandidates();
+            }
+        }
+
+        function nextPage() {
+            const maxPages = Math.ceil(filteredCandidates.length / candidatesPerPage);
+            if (currentPageNum < maxPages) {
+                currentPageNum++;
+                loadCandidates();
+            }
+        }
+
+        function showAddCandidateModal() {
+            document.getElementById('modalTitle').textContent = 'Add New Candidate';
+            document.getElementById('candidateForm').reset();
+            document.getElementById('candidateModal').classList.remove('hidden');
+            document.getElementById('candidateModal').classList.add('flex');
+        }
+
+        function hideCandidateModal() {
+            document.getElementById('candidateModal').classList.add('hidden');
+            document.getElementById('candidateModal').classList.remove('flex');
+        }
+
+        function editCandidate(id) {
+            const candidate = allCandidates.find(c => c.id === id);
+            if (candidate) {
+                document.getElementById('modalTitle').textContent = 'Edit Candidate';
+                document.getElementById('candidateName').value = candidate.name;
+                document.getElementById('candidateParty').value = candidate.party;
+                document.getElementById('candidatePosition').value = candidate.position;
+                document.getElementById('candidateEmail').value = candidate.email;
+                document.getElementById('candidatePhone').value = candidate.phone;
+                document.getElementById('candidateAge').value = candidate.age;
+                document.getElementById('candidateBio').value = candidate.bio;
+                document.getElementById('candidatePlatform').value = candidate.platform;
+                document.getElementById('candidateStatus').value = candidate.status;
+                document.getElementById('candidateImage').value = candidate.image;
+                document.getElementById('candidateModal').classList.remove('hidden');
+                document.getElementById('candidateModal').classList.add('flex');
+            }
+        }
+
+        function deleteCandidate(id) {
+            if (confirm('Are you sure you want to delete this candidate?')) {
+                allCandidates = allCandidates.filter(c => c.id !== id);
+                filterCandidates();
+            }
+        }
+
+        function handleCandidateSubmit(e) {
+            e.preventDefault();
+            
+            const newCandidate = {
+                id: 'C' + String(allCandidates.length + 1).padStart(3, '0'),
+                name: document.getElementById('candidateName').value,
+                party: document.getElementById('candidateParty').value,
+                position: document.getElementById('candidatePosition').value,
+                email: document.getElementById('candidateEmail').value,
+                phone: document.getElementById('candidatePhone').value,
+                age: parseInt(document.getElementById('candidateAge').value),
+                bio: document.getElementById('candidateBio').value,
+                platform: document.getElementById('candidatePlatform').value,
+                status: document.getElementById('candidateStatus').value,
+                image: document.getElementById('candidateImage').value || 'https://via.placeholder.com/150',
+                regDate: new Date().toISOString().split('T')[0]
+            };
+            
+            allCandidates.push(newCandidate);
+            currentPageNum = 1; // Reset to first page to show newly added candidate
+            filterCandidates();
+            hideCandidateModal();
+            alert('Candidate added successfully!');
+        }
+
+        function exportCandidates() {
+            alert('Export functionality would be implemented here');
+        }
+
+        function logout() {
+            window.location.href = '../../index.html';
+        }
+    </script>
+</body>
+</html>

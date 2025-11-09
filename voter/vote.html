@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cast Your Vote - VoteUnity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Open+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, rgba(8, 145, 178, 0.1) 0%, rgba(255, 255, 255, 1) 50%, rgba(217, 119, 6, 0.1) 100%);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen gradient-bg">
+    <!-- Navigation -->
+    <nav class="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div
+                        class="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-black text-gray-800">VoteUnity</h1>
+                        <p class="text-xs text-gray-600">Cast Vote</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="home.html" class="text-gray-600 hover:text-cyan-600 font-medium">Home</a>
+                    <a href="results.html" class="text-gray-600 hover:text-cyan-600 font-medium">Result</a>
+
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Voting Section -->
+    <section class="py-16 px-4">
+        <div class="max-w-4xl mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <div
+                    class="w-20 h-20 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-2xl">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-black text-gray-800 mb-4">Cast Your Vote</h1>
+                <p class="text-xl text-gray-600">Your voice matters. Make your choice for the future.</p>
+            </div>
+
+            <!-- Poll Information -->
+            <div class="bg-white rounded-2xl shadow-lg p-8 mb-8 border border-gray-100">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h2 class="text-2xl font-black text-gray-800">Presidential Election 2024</h2>
+                        <p class="text-gray-600">Choose your preferred candidate for the upcoming presidential election
+                        </p>
+                    </div>
+                    <div class="bg-green-100 text-green-800 px-4 py-2 rounded-full font-semibold">
+                        Active
+                    </div>
+                </div>
+
+                <!-- Voting Progress -->
+                <div class="bg-gray-100 rounded-lg p-4">
+                    <div class="flex items-center justify-between text-sm text-gray-600 mb-2">
+                        <span>Voting Progress</span>
+                        <span>Step 1 of 2</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="bg-cyan-600 h-2 rounded-full" style="width: 50%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voting Form -->
+            <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
+                <h3 class="text-2xl font-black text-gray-800 mb-8">Select Your Candidate</h3>
+
+                <form id="votingForm" class="space-y-6">
+                    <!-- Candidate Options -->
+                    <div class="space-y-4">
+                        <!-- Candidate 1 -->
+                        <label class="block cursor-pointer">
+                            <input type="radio" name="candidate" value="1" class="sr-only peer">
+                            <div
+                                class="border-2 border-gray-200 rounded-xl p-6 peer-checked:border-blue-600 peer-checked:bg-blue-50 hover:border-blue-300 transition-all duration-300">
+                                <div class="flex items-center space-x-4">
+                                    <div
+                                        class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-full flex items-center justify-center">
+                                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z">
+                                            </path>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="text-xl font-black text-gray-800">Alice Johnson</h4>
+                                        <p class="text-blue-600 font-semibold">Progressive Party</p>
+                                        <p class="text-gray-600 text-sm mt-1">Focused on education reform and
+                                            environmental protection</p>
+                                    </div>
+                                    <div class="hidden peer-checked:block">
+                                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M5 13l4 4L19 7"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+
+                        <!-- Candidate 2 -->
+                        <label class="block cursor-pointer">
+                            <input type="radio" name="candidate" value="2" class="sr-only peer">
+                            <div
+                                class="border-2 border-gray-200 rounded-xl p-6 peer-checked:border-amber-600 peer-checked:bg-amber-50 hover:border-amber-300 transition-all duration-300">
+                                <div class="flex items-center space-x-4">
+                                    <div
+                                        class="w-16 h-16 bg-gradient-to-br from-amber-500 to-orange-600 rounded-full flex items-center justify-center">
+                                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z">
+                                            </path>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="text-xl font-black text-gray-800">Robert Smith</h4>
+                                        <p class="text-amber-600 font-semibold">Unity Party</p>
+                                        <p class="text-gray-600 text-sm mt-1">Advocating for economic growth and job
+                                            creation</p>
+                                    </div>
+                                    <div class="hidden peer-checked:block">
+                                        <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M5 13l4 4L19 7"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Confirmation -->
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                        <div class="flex items-start">
+                            <svg class="w-5 h-5 text-yellow-600 mt-0.5 mr-3" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z">
+                                </path>
+                            </svg>
+                            <div>
+                                <h4 class="text-sm font-semibold text-yellow-800">Important Notice</h4>
+                                <p class="text-sm text-yellow-700">Once you submit your vote, it cannot be changed.
+                                    Please review your selection carefully.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="flex space-x-4">
+                        <button type="button" onclick="history.back()"
+                            class="flex-1 bg-gray-200 text-gray-700 py-4 px-6 rounded-lg font-semibold hover:bg-gray-300 transition-colors">
+                            Go Back
+                        </button>
+                        <button type="submit"
+                            class="flex-1 bg-gradient-to-r from-green-600 to-emerald-600 text-white py-4 px-6 rounded-lg font-semibold hover:from-green-700 hover:to-emerald-700 transition-all duration-300 shadow-lg hover:shadow-xl">
+                            Submit Vote
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vote Confirmation Modal -->
+    <div id="confirmationModal"
+        class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-black text-gray-800 mb-4">Confirm Your Vote</h3>
+                <p class="text-gray-600 mb-6">Are you sure you want to vote for <span id="selectedCandidateName"
+                        class="font-semibold"></span>?</p>
+                <div class="flex space-x-3">
+                    <button onclick="closeModal()"
+                        class="flex-1 bg-gray-200 text-gray-700 py-3 px-4 rounded-lg font-semibold hover:bg-gray-300 transition-colors">
+                        Cancel
+                    </button>
+                    <button onclick="confirmVote()"
+                        class="flex-1 bg-green-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-green-700 transition-colors">
+                        Confirm Vote
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const candidates = {
+            1: { name: 'Alice Johnson', party: 'Progressive Party' },
+            2: { name: 'Robert Smith', party: 'Unity Party' }
+        };
+
+        document.getElementById('votingForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const selectedCandidate = document.querySelector('input[name="candidate"]:checked');
+            if (!selectedCandidate) {
+                alert('Please select a candidate before submitting your vote.');
+                return;
+            }
+
+            const candidateId = selectedCandidate.value;
+            const candidateName = candidates[candidateId].name;
+
+            document.getElementById('selectedCandidateName').textContent = candidateName;
+            document.getElementById('confirmationModal').classList.remove('hidden');
+        });
+
+        function closeModal() {
+            document.getElementById('confirmationModal').classList.add('hidden');
+        }
+
+        function confirmVote() {
+            const selectedCandidate = document.querySelector('input[name="candidate"]:checked').value;
+            const voterId = sessionStorage.getItem('voterId');
+            const pollId = sessionStorage.getItem('currentPoll');
+
+            // Store vote data
+            const voteData = {
+                voterId: voterId,
+                pollId: pollId,
+                candidateId: selectedCandidate,
+                timestamp: new Date().toISOString()
+            };
+
+            // Save to localStorage (in real app, this would be sent to server)
+            let votes = JSON.parse(localStorage.getItem('votes') || '[]');
+            votes.push(voteData);
+            localStorage.setItem('votes', JSON.stringify(votes));
+
+            // Mark voter as having voted
+            sessionStorage.setItem('hasVoted', 'true');
+
+            // Redirect to success page
+            window.location.href = 'vote-success.html';
+        }
+    </script>
+</body>
+
+</html>

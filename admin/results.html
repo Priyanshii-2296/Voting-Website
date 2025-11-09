@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Results & Analytics - Admin Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Open Sans', sans-serif; }
+        h1,h2,h3,h4,h5,h6 { font-family: 'Montserrat', sans-serif; font-weight: 900; }
+        .gradient-bg { background: linear-gradient(135deg, rgba(8,145,178,0.1) 0%, rgba(255,255,255,1) 50%, rgba(217,119,6,0.1) 100%); }
+        /* small helper so table images remain centered if content wraps */
+        .avatar-cell { display:flex; align-items:center; gap:0.75rem; }
+    </style>
+</head>
+<body class="min-h-screen gradient-bg">
+    <!-- Navigation -->
+    <nav class="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-red-500 to-pink-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-black text-gray-800">VoteUnity</h1>
+                        <p class="text-xs text-gray-600">Admin Portal</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="home.html" class="text-blue-600 hover:text-blue-800 font-medium">← Back to Dashboard</a>
+                    <span class="text-gray-600 font-medium" id="adminName">Admin User</span>
+                    <button onclick="logout()" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition-colors">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="py-12 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h1 class="text-4xl font-black text-gray-800 mb-2">Results & Analytics</h1>
+                    <p class="text-gray-600">View results, declare winners, and analyze voting data</p>
+                </div>
+                <div class="flex gap-3">
+                    <button onclick="exportResults()" class="bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors">
+                        <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        Export Results
+                    </button>
+                    <button onclick="declareWinner()" class="bg-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-700 transition-colors">
+                        <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                        </svg>
+                        Declare Winner
+                    </button>
+                </div>
+            </div>
+
+            <!-- Poll Selection -->
+            <div class="bg-white rounded-xl p-6 shadow-lg mb-8">
+                <div class="flex items-center gap-4">
+                    <label class="text-sm font-medium text-gray-700">Select Poll:</label>
+                    <select id="pollSelector" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500">
+                        <option value="">Select a poll to view results</option>
+                    </select>
+                    <button onclick="loadResults()" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">
+                        Load Results
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Summary -->
+            <div id="resultsSummary" class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-600">Total Voters</p>
+                            <p class="text-2xl font-bold text-gray-900" id="totalVoters">892</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-600">Votes Cast</p>
+                            <p class="text-2xl font-bold text-gray-900" id="votesCast">647</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-600">Turnout Rate</p>
+                            <p class="text-2xl font-bold text-gray-900" id="turnoutRate">72.5%</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-600">Winner</p>
+                            <p class="text-lg font-bold text-gray-900" id="winner">John Smith</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Chart -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white rounded-xl p-6 shadow-lg h-[350px] sm:h-[400px] md:h-[450px]">
+    <h3 class="text-xl font-bold text-gray-800 mb-4">Vote Distribution</h3>
+    <canvas id="voteChart" class="w-full h-full"></canvas>
+</div>
+                <div class="bg-white rounded-xl p-6 shadow-lg h-[350px] sm:h-[400px] md:h-[450px]">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Voting Timeline</h3>
+                    <canvas id="timelineChart" class="w-full h-full"></canvas>
+                </div>
+            </div>
+
+            <!-- Detailed Results Table -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden mb-8">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h3 class="text-xl font-bold text-gray-800">Detailed Results</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <!-- New image column -->
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Photo</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Candidate</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Party</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Votes</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Percentage</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTableBody" class="divide-y divide-gray-200">
+                            <!-- Results will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Winner Declaration -->
+            <div id="winnerDeclaration" class="bg-white rounded-xl p-8 shadow-lg">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">Winner Declaration</h3>
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 mb-2">Official Winner:</p>
+                        <p class="text-3xl font-bold text-green-600" id="officialWinner">John Smith</p>
+                        <p class="text-gray-500 mt-2" id="winnerDetails">Mayor - Democratic Party</p>
+                    </div>
+                    <button onclick="announceWinner()" class="bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors">
+                        Announce Winner
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let voteChart, timelineChart;
+        let currentPoll = null;
+
+        // Demo data (no images in data — we'll generate placeholder avatar urls dynamically)
+        const demoPolls = [
+            {
+                id: 'P001',
+                title: 'Mayor Election 2024',
+                status: 'ended',
+                totalVoters: 892,
+                votesCast: 647,
+                candidates: [
+                    { name: 'John Smith', party: 'Democratic Party', votes: 347, percentage: 53.6 },
+                    { name: 'Sarah Johnson', party: 'Republican Party', votes: 300, percentage: 46.4 }
+                ]
+            },
+            {
+                id: 'P002',
+                title: 'City Council Election',
+                status: 'active',
+                totalVoters: 892,
+                votesCast: 234,
+                candidates: [
+                    { name: 'Mike Davis', party: 'Independent', votes: 120, percentage: 51.3 },
+                    { name: 'Emily Brown', party: 'Democratic Party', votes: 114, percentage: 48.7 }
+                ]
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const adminName = sessionStorage.getItem('userName') || 'Admin User';
+            document.getElementById('adminName').textContent = adminName;
+
+            loadPollSelector();
+            initializeCharts();
+        });
+
+        function loadPollSelector() {
+            const selector = document.getElementById('pollSelector');
+            selector.innerHTML = '<option value="">Select a poll to view results</option>' +
+                demoPolls.map(poll =>
+                    `<option value="${poll.id}">${poll.title} (${poll.status})</option>`
+                ).join('');
+        }
+
+        function loadResults() {
+            const pollId = document.getElementById('pollSelector').value;
+            if (!pollId) {
+                alert('Please select a poll first');
+                return;
+            }
+
+            currentPoll = demoPolls.find(p => p.id === pollId);
+            if (!currentPoll) return;
+
+            updateSummaryCards();
+            updateResultsTable();
+            updateCharts();
+            updateWinnerDeclaration();
+        }
+
+        function updateSummaryCards() {
+            document.getElementById('totalVoters').textContent = currentPoll.totalVoters.toLocaleString();
+            document.getElementById('votesCast').textContent = currentPoll.votesCast.toLocaleString();
+
+            const turnoutRate = ((currentPoll.votesCast / currentPoll.totalVoters) * 100).toFixed(1);
+            document.getElementById('turnoutRate').textContent = turnoutRate + '%';
+
+            const winner = currentPoll.candidates.reduce((prev, current) =>
+                (prev.votes > current.votes) ? prev : current
+            );
+            document.getElementById('winner').textContent = winner.name;
+        }
+
+        function updateResultsTable() {
+            const tbody = document.getElementById('resultsTableBody');
+
+            // create rows; use a placeholder avatar url generated from candidate name (pravatar)
+            tbody.innerHTML = currentPoll.candidates.map((candidate, idx) => {
+                // pravatar service returns unique avatars per seed; 80px target; we'll use 80px sized display (Tailwind w-20 / h-20 = 80px)
+                const imgUrl = candidate.image || `https://i.pravatar.cc/150?u=${encodeURIComponent(candidate.name)}`;
+
+                const isWinner = candidate.votes === Math.max(...currentPoll.candidates.map(c => c.votes));
+                const statusLabel = isWinner ?
+                    '<span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800">Winner</span>' :
+                    '<span class="px-2 py-1 text-xs rounded-full bg-gray-100 text-gray-800">Runner-up</span>';
+
+                return `
+                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4">
+                        <div class="avatar-cell">
+                            <img src="${imgUrl}" alt="${candidate.name}" class="w-20 h-20 rounded-full object-cover shadow-sm">
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-gray-900 font-medium">${candidate.name}</td>
+                    <td class="px-6 py-4 text-sm text-gray-900">${candidate.party}</td>
+                    <td class="px-6 py-4 text-sm text-gray-900">${candidate.votes.toLocaleString()}</td>
+                    <td class="px-6 py-4 text-sm text-gray-900">
+                        <div class="flex items-center">
+                            <div class="w-full bg-gray-200 rounded-full h-2 mr-3">
+                                <div class="bg-blue-600 h-2 rounded-full" style="width: ${candidate.percentage}%"></div>
+                            </div>
+                            <span class="text-sm font-medium">${candidate.percentage}%</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4">
+                        ${statusLabel}
+                    </td>
+                </tr>
+                `;
+            }).join('');
+        }
+
+        function initializeCharts() {
+            // Get contexts first
+            const voteCtx = document.getElementById('voteChart').getContext('2d');
+            const timelineCtx = document.getElementById('timelineChart').getContext('2d');
+
+            // Initialize vote distribution chart (empty data — will update when poll selected)
+            new Chart(voteCtx, {
+            type: "doughnut",
+            data: {
+                labels: ["Candidate A", "Candidate B", "Candidate C"],
+                datasets: [{
+                    data: [45, 30, 25],
+                    backgroundColor: [
+                        "#3B82F6", // Blue
+                        "#10B981", // Green
+                        "#F59E0B"  // Yellow
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: "bottom" }
+                }
+            }
+        });
+
+            // Initialize timeline chart
+            timelineChart = new Chart(timelineCtx, {
+                type: 'line',
+                data: {
+                    labels: ['8:00 AM', '10:00 AM', '12:00 PM', '2:00 PM', '4:00 PM', '6:00 PM', '8:00 PM'],
+                    datasets: [{
+                        label: 'Votes Cast',
+                        data: [45, 78, 123, 156, 189, 234, 280],
+                        borderColor: '#3B82F6',
+                        backgroundColor: 'rgba(59,130,246,0.08)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        function updateCharts() {
+            if (!currentPoll) return;
+
+            // Update vote distribution chart
+            voteChart.data.labels = currentPoll.candidates.map(c => c.name);
+            voteChart.data.datasets[0].data = currentPoll.candidates.map(c => c.votes);
+            voteChart.update();
+
+            // timelineChart left as demo data
+        }
+
+        function updateWinnerDeclaration() {
+            if (!currentPoll) return;
+
+            const winner = currentPoll.candidates.reduce((prev, current) =>
+                (prev.votes > current.votes) ? prev : current
+            );
+
+            document.getElementById('officialWinner').textContent = winner.name;
+            document.getElementById('winnerDetails').textContent = `${currentPoll.title.split(' ')[0]} - ${winner.party}`;
+        }
+
+        function exportResults() {
+            if (!currentPoll) {
+                alert('Please select a poll first');
+                return;
+            }
+            alert('Exporting results for ' + currentPoll.title);
+        }
+
+        function declareWinner() {
+            if (!currentPoll) {
+                alert('Please select a poll first');
+                return;
+            }
+
+            const winner = currentPoll.candidates.reduce((prev, current) =>
+                (prev.votes > current.votes) ? prev : current
+            );
+
+            if (confirm(`Declare ${winner.name} as the official winner of ${currentPoll.title}?`)) {
+                alert(`Winner declared: ${winner.name}`);
+            }
+        }
+
+        function announceWinner() {
+            if (!currentPoll) return;
+
+            const winner = currentPoll.candidates.reduce((prev, current) =>
+                (prev.votes > current.votes) ? prev : current
+            );
+
+            alert(`Official announcement: ${winner.name} has won the ${currentPoll.title} with ${winner.votes} votes!`);
+        }
+
+        function logout() {
+            sessionStorage.clear();
+            window.location.href = '../index.html';
+        }
+    </script>
+</body>
+</html>

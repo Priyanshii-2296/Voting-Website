@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Profile - VoteUnity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Open Sans', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Montserrat', sans-serif; font-weight: 900; }
+        .gradient-bg { background: linear-gradient(135deg, rgba(8, 145, 178, 0.1) 0%, rgba(255, 255, 255, 1) 50%, rgba(217, 119, 6, 0.1) 100%); }
+    </style>
+</head>
+<body class="min-h-screen gradient-bg">
+    <!-- Navigation -->
+    <nav class="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-amber-500 to-orange-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-black text-gray-800">VoteUnity</h1>
+                        <p class="text-xs text-gray-600">Profile</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="home.html" class="text-gray-600 hover:text-amber-600 font-medium">Dashboard</a>
+                    <a href="results.html" class="text-gray-600 hover:text-amber-600 font-medium">Results</a>
+                    <a href="../index.html" class="text-gray-600 hover:text-amber-600 font-medium">Home</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Section -->
+    <section class="py-16 px-4">
+        <div class="max-w-6xl mx-auto">
+            <!-- Profile Header -->
+            <div class="bg-white rounded-2xl shadow-lg p-8 mb-8 border border-gray-100">
+                <div class="flex items-center space-x-6">
+                    <div class="w-24 h-24 bg-gradient-to-br from-amber-500 to-orange-600 rounded-full flex items-center justify-center">
+                        <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                    </div>
+                    <div class="flex-1">
+                        <h1 class="text-3xl font-black text-gray-800 mb-2" id="candidateName">Candidate Profile</h1>
+                        <p class="text-amber-600 font-semibold mb-4" id="candidateParty">Political Party</p>
+                        <div class="flex items-center space-x-4">
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">Active Campaign</span>
+                            <span class="text-gray-500 text-sm">Registered: December 2024</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Profile Information -->
+                <div class="lg:col-span-2 space-y-8">
+                    <!-- Basic Information -->
+                    <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
+                        <h2 class="text-2xl font-black text-gray-800 mb-6">Campaign Information</h2>
+                        
+                        <form id="profileForm" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="candidateId" class="block text-sm font-semibold text-gray-700 mb-2">Candidate ID</label>
+                                    <input type="text" id="candidateId" name="candidateId" readonly
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-50 text-gray-600">
+                                </div>
+                                <div>
+                                    <label for="pollId" class="block text-sm font-semibold text-gray-700 mb-2">Poll ID</label>
+                                    <input type="text" id="pollId" name="pollId" readonly
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-50 text-gray-600">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="fullName" class="block text-sm font-semibold text-gray-700 mb-2">Full Name</label>
+                                <input type="text" id="fullName" name="fullName"
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                                       placeholder="Enter your full name">
+                            </div>
+
+                            <div>
+                                <label for="party" class="block text-sm font-semibold text-gray-700 mb-2">Political Party</label>
+                                <input type="text" id="party" name="party"
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                                       placeholder="Enter your political party">
+                            </div>
+
+                            <div>
+                                <label for="slogan" class="block text-sm font-semibold text-gray-700 mb-2">Campaign Slogan</label>
+                                <input type="text" id="slogan" name="slogan"
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                                       placeholder="Enter your campaign slogan">
+                            </div>
+
+                            <div>
+                                <label for="description" class="block text-sm font-semibold text-gray-700 mb-2">Campaign Description</label>
+                                <textarea id="description" name="description" rows="4"
+                                          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent resize-none"
+                                          placeholder="Describe your campaign and what you stand for..."></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-amber-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-amber-700 transition-colors">
+                                Update Profile
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Policy Positions -->
+                    <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
+                        <h2 class="text-2xl font-black text-gray-800 mb-6">Policy Positions</h2>
+                        
+                        <form id="policyForm" class="space-y-6">
+                            <div>
+                                <label for="keyPolicies" class="block text-sm font-semibold text-gray-700 mb-2">Key Policy Areas</label>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="policies" value="education" class="w-4 h-4 text-amber-600 rounded">
+                                        <span class="ml-2 text-gray-700">Education Reform</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="policies" value="healthcare" class="w-4 h-4 text-amber-600 rounded">
+                                        <span class="ml-2 text-gray-700">Healthcare</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="policies" value="economy" class="w-4 h-4 text-amber-600 rounded">
+                                        <span class="ml-2 text-gray-700">Economic Growth</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="policies" value="environment" class="w-4 h-4 text-amber-600 rounded">
+                                        <span class="ml-2 text-gray-700">Environment</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="policies" value="infrastructure" class="w-4 h-4 text-amber-600 rounded">
+                                        <span class="ml-2 text-gray-700">Infrastructure</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="policies" value="security" class="w-4 h-4 text-amber-600 rounded">
+                                        <span class="ml-2 text-gray-700">National Security</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="policyDetails" class="block text-sm font-semibold text-gray-700 mb-2">Policy Details</label>
+                                <textarea id="policyDetails" name="policyDetails" rows="6"
+                                          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent resize-none"
+                                          placeholder="Provide detailed information about your policy positions and plans..."></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                                Update Policies
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Campaign Stats & Actions -->
+                <div class="space-y-8">
+                    <!-- Campaign Stats -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+                        <h3 class="text-xl font-black text-gray-800 mb-4">Campaign Stats</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Total Votes:</span>
+                                <span class="font-semibold text-gray-800" id="totalVotes">0</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Vote Share:</span>
+                                <span class="font-semibold text-gray-800" id="voteShare">0%</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Current Rank:</span>
+                                <span class="font-semibold text-gray-800" id="currentRank">#1</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Profile Views:</span>
+                                <span class="font-semibold text-gray-800">1,234</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+                        <h3 class="text-xl font-black text-gray-800 mb-4">Quick Actions</h3>
+                        <div class="space-y-3">
+                            <a href="results.html" class="block w-full bg-blue-50 text-blue-700 py-3 px-4 rounded-lg font-medium hover:bg-blue-100 transition-colors text-center">
+                                View Analytics
+                            </a>
+                            <a href="feedback.html" class="block w-full bg-purple-50 text-purple-700 py-3 px-4 rounded-lg font-medium hover:bg-purple-100 transition-colors text-center">
+                                Check Feedback
+                            </a>
+                            <button onclick="exportData()" class="block w-full bg-green-50 text-green-700 py-3 px-4 rounded-lg font-medium hover:bg-green-100 transition-colors text-center">
+                                Export Data
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Campaign Timeline -->
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6">
+                        <h3 class="text-xl font-black text-amber-800 mb-4">Campaign Timeline</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                <span class="text-sm text-amber-700">Campaign registered</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-3 h-3 bg-blue-500 rounded-full"></div>
+                                <span class="text-sm text-amber-700">Voting period active</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-3 h-3 bg-gray-300 rounded-full"></div>
+                                <span class="text-sm text-amber-600">Results declaration (Dec 31)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Information -->
+                    <div class="bg-gray-50 rounded-2xl p-6 border border-gray-200">
+                        <h3 class="text-xl font-black text-gray-800 mb-4">Contact Information</h3>
+                        <div class="space-y-3">
+                            <div>
+                                <label for="email" class="block text-sm font-semibold text-gray-700 mb-1">Email</label>
+                                <input type="email" id="email" name="email"
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent text-sm"
+                                       placeholder="campaign@email.com">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-sm font-semibold text-gray-700 mb-1">Phone</label>
+                                <input type="tel" id="phone" name="phone"
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent text-sm"
+                                       placeholder="(555) 123-4567">
+                            </div>
+                            <div>
+                                <label for="website" class="block text-sm font-semibold text-gray-700 mb-1">Website</label>
+                                <input type="url" id="website" name="website"
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent text-sm"
+                                       placeholder="https://campaign.com">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const candidates = {
+            1: { name: 'Alice Johnson', party: 'Progressive Party' },
+            2: { name: 'Robert Smith', party: 'Unity Party' }
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCandidateProfile();
+            loadCandidateStats();
+        });
+
+        function loadCandidateProfile() {
+            const candidateId = sessionStorage.getItem('candidateId') || '1';
+            const candidate = candidates[candidateId];
+            
+            // Update header
+            document.getElementById('candidateName').textContent = candidate.name;
+            document.getElementById('candidateParty').textContent = candidate.party;
+            
+            // Update form fields
+            document.getElementById('candidateId').value = candidateId;
+            document.getElementById('pollId').value = 'POLL001';
+            document.getElementById('fullName').value = candidate.name;
+            document.getElementById('party').value = candidate.party;
+            
+            // Load saved profile data
+            const savedProfile = JSON.parse(localStorage.getItem(`candidateProfile_${candidateId}`) || '{}');
+            if (savedProfile.slogan) document.getElementById('slogan').value = savedProfile.slogan;
+            if (savedProfile.description) document.getElementById('description').value = savedProfile.description;
+            if (savedProfile.policyDetails) document.getElementById('policyDetails').value = savedProfile.policyDetails;
+            if (savedProfile.email) document.getElementById('email').value = savedProfile.email;
+            if (savedProfile.phone) document.getElementById('phone').value = savedProfile.phone;
+            if (savedProfile.website) document.getElementById('website').value = savedProfile.website;
+            
+            // Load policy checkboxes
+            if (savedProfile.policies) {
+                savedProfile.policies.forEach(policy => {
+                    const checkbox = document.querySelector(`input[name="policies"][value="${policy}"]`);
+                    if (checkbox) checkbox.checked = true;
+                });
+            }
+        }
+
+        function loadCandidateStats() {
+            const candidateId = sessionStorage.getItem('candidateId') || '1';
+            const votes = JSON.parse(localStorage.getItem('votes') || '[]');
+            const pollId = 'POLL001';
+            
+            // Calculate stats
+            const candidateVotes = votes.filter(vote => 
+                vote.pollId === pollId && vote.candidateId === candidateId
+            ).length;
+            
+            const totalVotes = votes.filter(vote => vote.pollId === pollId).length;
+            const voteShare = totalVotes > 0 ? Math.round((candidateVotes / totalVotes) * 100) : 0;
+            
+            const otherCandidateVotes = votes.filter(vote => 
+                vote.pollId === pollId && vote.candidateId !== candidateId
+            ).length;
+            
+            const rank = candidateVotes >= otherCandidateVotes ? '#1' : '#2';
+            
+            // Update UI
+            document.getElementById('totalVotes').textContent = candidateVotes;
+            document.getElementById('voteShare').textContent = voteShare + '%';
+            document.getElementById('currentRank').textContent = rank;
+        }
+
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveProfile();
+        });
+
+        document.getElementById('policyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveProfile();
+        });
+
+        function saveProfile() {
+            const candidateId = sessionStorage.getItem('candidateId') || '1';
+            const policies = Array.from(document.querySelectorAll('input[name="policies"]:checked')).map(cb => cb.value);
+            
+            const profileData = {
+                slogan: document.getElementById('slogan').value,
+                description: document.getElementById('description').value,
+                policyDetails: document.getElementById('policyDetails').value,
+                policies: policies,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                website: document.getElementById('website').value,
+                lastUpdated: new Date().toISOString()
+            };
+            
+            localStorage.setItem(`candidateProfile_${candidateId}`, JSON.stringify(profileData));
+            
+            // Show success message
+            showNotification('Profile updated successfully!', 'success');
+        }
+
+        function exportData() {
+            const candidateId = sessionStorage.getItem('candidateId') || '1';
+            const votes = JSON.parse(localStorage.getItem('votes') || '[]');
+            const feedback = JSON.parse(localStorage.getItem('feedback') || '[]');
+            const profile = JSON.parse(localStorage.getItem(`candidateProfile_${candidateId}`) || '{}');
+            
+            const exportData = {
+                candidateId: candidateId,
+                profile: profile,
+                votes: votes.filter(v => v.candidateId === candidateId),
+                feedback: feedback,
+                exportDate: new Date().toISOString()
+            };
+            
+            const dataStr = JSON.stringify(exportData, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `candidate_${candidateId}_data.json`;
+            link.click();
+            
+            URL.revokeObjectURL(url);
+            showNotification('Data exported successfully!', 'success');
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg max-w-sm ${
+                type === 'success' ? 'bg-green-500 text-white' : 'bg-blue-500 text-white'
+            }`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

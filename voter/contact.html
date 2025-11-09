@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - VoteUnity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Open Sans', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Montserrat', sans-serif; font-weight: 900; }
+        .gradient-bg { background: linear-gradient(135deg, rgba(8, 145, 178, 0.1) 0%, rgba(255, 255, 255, 1) 50%, rgba(217, 119, 6, 0.1) 100%); }
+    </style>
+</head>
+<body class="min-h-screen gradient-bg">
+    <!-- Navigation -->
+    <nav class="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-black text-gray-800">VoteUnity</h1>
+                        <p class="text-xs text-gray-600">Contact</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="home.html" class="text-gray-600 hover:text-cyan-600 font-medium">Home</a>
+                    <a href="feedback.html" class="text-gray-600 hover:text-cyan-600 font-medium">Feedback</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contact Section -->
+    <section class="py-16 px-4">
+        <div class="max-w-6xl mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <div class="w-20 h-20 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-2xl">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-black text-gray-800 mb-4">Get in Touch</h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">We're here to help with any questions or concerns about your voting experience</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Contact Form -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
+                        <h2 class="text-2xl font-black text-gray-800 mb-6">Send Us a Message</h2>
+                        
+                        <form id="contactForm" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="firstName" class="block text-sm font-semibold text-gray-700 mb-2">First Name</label>
+                                    <input type="text" id="firstName" name="firstName" required
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+                                           placeholder="Your first name">
+                                </div>
+                                <div>
+                                    <label for="lastName" class="block text-sm font-semibold text-gray-700 mb-2">Last Name</label>
+                                    <input type="text" id="lastName" name="lastName" required
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+                                           placeholder="Your last name">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+                                <input type="email" id="email" name="email" required
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+                                       placeholder="your.email@example.com">
+                            </div>
+
+                            <div>
+                                <label for="phone" class="block text-sm font-semibold text-gray-700 mb-2">Phone Number (Optional)</label>
+                                <input type="tel" id="phone" name="phone"
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+                                       placeholder="(555) 123-4567">
+                            </div>
+
+                            <div>
+                                <label for="subject" class="block text-sm font-semibold text-gray-700 mb-2">Subject</label>
+                                <select id="subject" name="subject" required
+                                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent">
+                                    <option value="">Select a subject</option>
+                                    <option value="voting-help">Voting Help</option>
+                                    <option value="technical-issue">Technical Issue</option>
+                                    <option value="account-problem">Account Problem</option>
+                                    <option value="poll-question">Poll Question</option>
+                                    <option value="accessibility">Accessibility Support</option>
+                                    <option value="general-inquiry">General Inquiry</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-sm font-semibold text-gray-700 mb-2">Message</label>
+                                <textarea id="message" name="message" rows="6" required
+                                          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent resize-none"
+                                          placeholder="Please describe your question or concern in detail..."></textarea>
+                            </div>
+
+                            <div>
+                                <label for="urgency" class="block text-sm font-semibold text-gray-700 mb-2">Priority Level</label>
+                                <div class="flex space-x-4">
+                                    <label class="flex items-center">
+                                        <input type="radio" name="urgency" value="low" class="w-4 h-4 text-cyan-600" checked>
+                                        <span class="ml-2 text-gray-700">Low</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="radio" name="urgency" value="medium" class="w-4 h-4 text-cyan-600">
+                                        <span class="ml-2 text-gray-700">Medium</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="radio" name="urgency" value="high" class="w-4 h-4 text-cyan-600">
+                                        <span class="ml-2 text-gray-700">High</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-4 px-6 rounded-lg font-semibold hover:from-indigo-700 hover:to-purple-700 transition-all duration-300 shadow-lg hover:shadow-xl">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="space-y-8">
+                    <!-- Contact Methods -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+                        <h3 class="text-xl font-black text-gray-800 mb-6">Contact Information</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Email Support</h4>
+                                    <p class="text-gray-600">support@voteunity.com</p>
+                                    <p class="text-sm text-gray-500">Response within 24 hours</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Phone Support</h4>
+                                    <p class="text-gray-600">1-800-VOTE-NOW</p>
+                                    <p class="text-sm text-gray-500">Mon-Fri, 9AM-6PM EST</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Live Chat</h4>
+                                    <p class="text-gray-600">Available on website</p>
+                                    <p class="text-sm text-gray-500">Mon-Fri, 8AM-8PM EST</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                   <!-- FAQ Quick Links -->
+<div class="bg-cyan-50 border border-cyan-200 rounded-2xl p-6">
+  <h3 class="text-xl font-black text-cyan-800 mb-4">Quick Help</h3>
+  <div class="space-y-3">
+    <a href="#" onclick="openHelp('vote')" class="block text-cyan-700 hover:text-cyan-800 font-medium">How do I cast my vote?</a>
+    <a href="#" onclick="openHelp('results')" class="block text-cyan-700 hover:text-cyan-800 font-medium">How do I check election results?</a>
+    <a href="#" onclick="openHelp('changeVote')" class="block text-cyan-700 hover:text-cyan-800 font-medium">Can I change my vote after submitting?</a>
+    <a href="#" onclick="openHelp('issue')" class="block text-cyan-700 hover:text-cyan-800 font-medium">What if I face technical issues?</a>
+    <a href="#" onclick="openHelp('security')" class="block text-cyan-700 hover:text-cyan-800 font-medium">How secure is the system?</a>
+    
+  </div>
+</div>
+
+ <!-- Help Modal (hidden by default) -->
+<div id="helpModal" class="fixed inset-0 hidden bg-black/50 flex items-center justify-center z-50">
+  <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full p-6">
+    <div class="flex justify-between items-center border-b pb-3 mb-4">
+      <h5 id="helpModalTitle" class="text-xl font-bold text-gray-800">Quick Help</h5>
+      <button onclick="closeHelp()" class="text-gray-500 hover:text-gray-800 text-2xl">&times;</button>
+    </div>
+    <div id="helpModalBody" class="text-gray-700 space-y-2">
+      <!-- Content loads here -->
+    </div>
+    
+  </div>
+</div>
+
+                    <!-- Emergency Contact -->
+                    <div class="bg-red-50 border border-red-200 rounded-2xl p-6">
+                        <div class="flex items-start">
+                            <svg class="w-6 h-6 text-red-600 mt-1 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                            </svg>
+                            <div>
+                                <h4 class="font-bold text-red-800 mb-2">Emergency Voting Issues</h4>
+                                <p class="text-sm text-red-700 mb-3">For urgent voting problems on election day, call our emergency hotline:</p>
+                                <p class="font-bold text-red-800">1-800-VOTE-911</p>
+                                <p class="text-sm text-red-600">Available 24/7 during active polls</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value,
+                urgency: document.querySelector('input[name="urgency"]:checked').value,
+                timestamp: new Date().toISOString(),
+                voterId: sessionStorage.getItem('voterId')
+            };
+            
+            // Save contact message to localStorage
+            let contacts = JSON.parse(localStorage.getItem('contacts') || '[]');
+            contacts.push(formData);
+            localStorage.setItem('contacts', JSON.stringify(contacts));
+            
+            // Show success message
+            showSuccessMessage();
+            
+            // Reset form
+            this.reset();
+        });
+
+        function showSuccessMessage() {
+            const successDiv = document.createElement('div');
+            successDiv.className = 'fixed top-4 right-4 bg-green-500 text-white p-6 rounded-lg shadow-lg z-50 max-w-sm';
+            successDiv.innerHTML = `
+                <div class="flex items-start">
+                    <svg class="w-6 h-6 text-white mt-0.5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    <div>
+                        <h4 class="font-bold mb-1">Message Sent!</h4>
+                        <p class="text-sm">We'll get back to you within 24 hours.</p>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(successDiv);
+            
+            setTimeout(() => {
+                successDiv.remove();
+            }, 5000);
+            
+
+           
+        }
+         const helpContent = {
+    vote: {
+      title: "How to Vote",
+      content: `
+        <ol class="list-decimal list-inside space-y-1">
+          <li>From the Dashboard, click on “Cast Vote” for an active election.</li>
+          <li>Review all the candidates/options carefully.</li>
+          <li>Select your preferred candidate/option.</li>
+          <li>Click “Submit Vote”.</li>
+          <li>Confirm your selection when prompted.</li>
+        </ol>`
+    },
+    results: {
+      title: "Check Election Results",
+      content: `
+        <ul class="list-disc list-inside space-y-1">
+          <li>Go to the "Results" section in your dashboard.</li>
+          <li>Results update in real-time during the election.</li>
+          <li>You can view total votes and percentages.</li>
+        </ul>`
+    },
+    changeVote: {
+      title: "Change Your Vote",
+      content: `
+        <p class="text-red-600 font-semibold">No, votes cannot be changed once submitted.</p>`
+    },
+    issue:{
+     title: "Solution of you faced issues",
+      content: `
+        <ul class="list-disc list-inside space-y-1">
+          <li>Try refreshing the page or logging in again.</li>
+          <li>Ensure your internet connection is stable.</li>
+          <li>Clear your browser cache if needed.</li>
+          <li>If the issue persists, contact support using the Help/Contact section.</li>
+
+        </ul>`
+    },
+    security: {
+      title: "System Security",
+      content: `
+        <ul class="list-disc list-inside space-y-1">
+          <li>Each vote is encrypted and stored securely.</li>
+          <li>Your vote remains anonymous (no personal info linked).</li>
+          <li>System allows only one vote per voter per election.</li>
+          <li>Admins cannot modify or see who voted for whom.</li>
+        </ul>`
+    }
+  };
+  function openHelp(topic) {
+    const help = helpContent[topic];
+    document.getElementById("helpModalTitle").textContent = help.title;
+    document.getElementById("helpModalBody").innerHTML = help.content;
+    document.getElementById("helpModal").classList.remove("hidden");
+  }
+
+  function closeHelp() {
+    document.getElementById("helpModal").classList.add("hidden");
+  }
+    </script>
+</body>
+</html>

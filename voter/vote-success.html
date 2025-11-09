@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vote Submitted - VoteUnity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Open Sans', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Montserrat', sans-serif; font-weight: 900; }
+        .gradient-bg { background: linear-gradient(135deg, rgba(8, 145, 178, 0.1) 0%, rgba(255, 255, 255, 1) 50%, rgba(217, 119, 6, 0.1) 100%); }
+    </style>
+</head>
+<body class="min-h-screen gradient-bg flex items-center justify-center px-4">
+    <div class="max-w-2xl w-full text-center">
+        <!-- Success Animation -->
+        <div class="mb-8">
+            <div class="w-32 h-32 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center mx-auto shadow-2xl animate-pulse">
+                <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Success Message -->
+        <h1 class="text-4xl md:text-5xl font-black text-gray-800 mb-6">Vote Successfully Submitted!</h1>
+        <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+            Thank you for participating in the democratic process. Your vote has been securely recorded and will be counted in the final results.
+        </p>
+
+        <!-- Vote Details -->
+        <div class="bg-white rounded-2xl shadow-lg p-8 mb-8 border border-gray-100">
+            <h2 class="text-2xl font-black text-gray-800 mb-6">Vote Confirmation</h2>
+            <div class="space-y-4">
+                <div class="flex justify-between items-center py-3 border-b border-gray-100">
+                    <span class="text-gray-600">Poll ID:</span>
+                    <span class="font-semibold text-gray-800" id="pollId">POLL001</span>
+                </div>
+                <div class="flex justify-between items-center py-3 border-b border-gray-100">
+                    <span class="text-gray-600">Voter ID:</span>
+                    <span class="font-semibold text-gray-800" id="voterId">Loading...</span>
+                </div>
+                <div class="flex justify-between items-center py-3 border-b border-gray-100">
+                    <span class="text-gray-600">Timestamp:</span>
+                    <span class="font-semibold text-gray-800" id="timestamp">Loading...</span>
+                </div>
+                <div class="flex justify-between items-center py-3">
+                    <span class="text-gray-600">Status:</span>
+                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">Confirmed</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Next Steps -->
+        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-8 mb-8">
+            <h3 class="text-xl font-black text-gray-800 mb-4">What's Next?</h3>
+            <ul class="text-left space-y-3 text-gray-600">
+                <li class="flex items-start">
+                    <svg class="w-5 h-5 text-blue-600 mt-0.5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    Your vote is now part of the official count
+                </li>
+                <li class="flex items-start">
+                    <svg class="w-5 h-5 text-blue-600 mt-0.5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    Results will be available after the voting period ends
+                </li>
+                <li class="flex items-start">
+                    <svg class="w-5 h-5 text-blue-600 mt-0.5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    You'll receive notifications about important updates
+                </li>
+            </ul>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4">
+            <a href="results.html" class="flex-1 bg-cyan-600 text-white py-4 px-6 rounded-lg font-semibold hover:bg-cyan-700 transition-colors text-center">
+                View Current Results
+            </a>
+            <a href="home.html" class="flex-1 bg-gray-200 text-gray-700 py-4 px-6 rounded-lg font-semibold hover:bg-gray-300 transition-colors text-center">
+                Return to Dashboard
+            </a>
+        </div>
+
+        <!-- Share Section -->
+        <div class="mt-8 pt-8 border-t border-gray-200">
+            <p class="text-gray-600 mb-4">Encourage others to participate in democracy!</p>
+            <div class="flex justify-center space-x-4">
+                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                    Share on Social Media
+                </button>
+                <button class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                    Send to Friends
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Display vote confirmation details
+        document.addEventListener('DOMContentLoaded', function() {
+            const voterId = sessionStorage.getItem('voterId');
+            const timestamp = new Date().toLocaleString();
+            
+            document.getElementById('voterId').textContent = voterId || 'Anonymous';
+            document.getElementById('timestamp').textContent = timestamp;
+        });
+    </script>
+</body>
+</html>

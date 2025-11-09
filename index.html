@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoteUnity - Digital Democracy Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Open+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, rgba(8, 145, 178, 0.1) 0%, rgba(255, 255, 255, 1) 50%, rgba(217, 119, 6, 0.1) 100%);
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .floating-vote {
+            position: absolute;
+            color: rgba(8, 145, 178, 0.4);
+            font-size: 3rem;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen gradient-bg relative">
+    <!-- Floating Background Elements -->
+    <div class="floating-elements">
+        <div class="floating-vote" style="top: 10%; left: 10%; animation-delay: 0s;">🗳️</div>
+        <div class="floating-vote" style="top: 20%; right: 8%; animation-delay: 1s;">👥</div>
+        <div class="floating-vote" style="top: 25%; left: 20%; animation-delay: 2s;">⚖️</div>
+        <div class="floating-vote" style="top: 10%; right: 30%; animation-delay: 3s;">🤝</div>
+        <div class="floating-vote" style="top: 25%; right: 30%; animation-delay: 3s;">🌏</div>
+
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-3">
+                    <div
+                        class="w-15 h-14 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-black text-gray-800">VoteUnity</h1>
+                        <p class="text-sm text-gray-600">Digital Democracy Platform</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="#switch" class=" text-gray-600 hover:text-cyan-600 font-medium">SwitchPortal</a>
+                    <a href="#features" class=" text-gray-600 hover:text-cyan-600 font-medium">Features</a>
+                    <a href="contact.html" class=" text-gray-600 hover:text-cyan-600 font-medium">Contact</a>
+                    <a href="#about" class=" text-gray-600 hover:text-cyan-600 font-medium">About</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="py-20 px-4">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="mb-8">
+                <div
+                    class="w-32 h-32 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-full flex items-center justify-center mx-auto shadow-2xl">
+                    <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-black text-gray-800 mb-6">
+                Democracy in <span class="text-cyan-600">Action</span>
+            </h1>
+            <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+                Where Every Voice Matters, Every Vote Counts. Join millions in shaping the future through secure,
+                transparent, and accessible digital voting.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <div class="bg-white/80 backdrop-blur-sm px-6 py-3 rounded-full shadow-lg border border-gray-200">
+                    <span class="text-sm font-semibold text-gray-700">🗳️ Secure Voting</span>
+                </div>
+                <div class="bg-white/80 backdrop-blur-sm px-6 py-3 rounded-full shadow-lg border border-gray-200">
+                    <span class="text-sm font-semibold text-gray-700">🌍 Democratic Process</span>
+                </div>
+                <div class="bg-white/80 backdrop-blur-sm px-6 py-3 rounded-full shadow-lg border border-gray-200">
+                    <span class="text-sm font-semibold text-gray-700">🤝 Unity in Diversity</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Portal Selection -->
+    <section class="py-16 px-4 bg-gray-50" id="portals">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-semibold text-center text-gray-700 mb-12" id="switch">Choose Your Portal
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Voter Portal -->
+                <div
+                    class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-black text-gray-800 mb-3">Voter Portal</h3>
+                    <p class="text-gray-600 mb-6">Cast your vote, view candidates, and participate in democracy</p>
+                    <ul class="text-sm text-gray-600 mb-6 space-y-2">
+                        <li>• View candidate profiles</li>
+                        <li>• Cast secure votes</li>
+                        <li>• Check live results</li>
+                        <li>• Submit feedback</li>
+                    </ul>
+                    <button onclick="window.location.href='voter/login.html'"
+                        class="w-full bg-cyan-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-cyan-700 transition-colors">
+                        Enter as Voter
+                    </button>
+                </div>
+
+                <!-- Candidate Portal -->
+                <div
+                    class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-black text-gray-800 mb-3">Candidate Portal</h3>
+                    <p class="text-gray-600 mb-6">Manage your campaign and track your performance</p>
+                    <ul class="text-sm text-gray-600 mb-6 space-y-2">
+                        <li>• Campaign dashboard</li>
+                        <li>• View voting results</li>
+                        <li>• Manage profile</li>
+                        <li>• Read voter feedback</li>
+                    </ul>
+                    <button onclick="window.location.href='candidate/login.html'"
+                        class="w-full bg-amber-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-amber-700 transition-colors">
+                        Enter as Candidate
+                    </button>
+                </div>
+
+                <!-- Admin Portal -->
+                <div
+                    class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-red-500 to-pink-600 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z">
+                            </path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-black text-gray-800 mb-3">Admin Portal</h3>
+                    <p class="text-gray-600 mb-6">Manage polls, voters, and candidates</p>
+                    <ul class="text-sm text-gray-600 mb-6 space-y-2">
+                        <li>• Manage voters</li>
+                        <li>• Manage candidates</li>
+                        <li>• Control polls</li>
+                        <li>• Declare results</li>
+                        <li>• Manage Application</li>
+
+                    </ul>
+                    <button onclick="window.location.href='admin/login.html'"
+                        class="w-full bg-red-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-700 transition-colors">
+                        Enter as Admin
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 px-4 bg-white" id="features">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-black text-center text-gray-800 mb-12">Platform Features</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Secure Voting -->
+                <div class="text-center">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Secure Voting</h3>
+                    <p class="text-gray-600">Advanced security measures protect every vote</p>
+                </div>
+
+                <!-- Real-time Results -->
+                <div class="text-center">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 3v18h18M7 14l3-3 2 2 4-4" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Real-time Results</h3>
+                    <p class="text-gray-600">Live counting and instant result display</p>
+                </div>
+
+                <!-- Mobile Friendly -->
+                <div class="text-center">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M7 4h10a2 2 0 012 2v12a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Mobile Friendly Interface</h3>
+                    <p class="text-gray-600">Works smoothly on all screen sizes</p>
+                </div>
+
+                <!-- Encrypted System -->
+                <div class="text-center">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 11c1.38 0 2.5-1.12 2.5-2.5S13.38 6 12 6s-2.5 1.12-2.5 2.5S10.62 11 12 11zm0 0v6m-7 4h14a2 2 0 002-2v-3.5a5.5 5.5 0 00-11 0V19a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Encrypted Voting System</h3>
+                    <p class="text-gray-600">End-to-end encrypted ballot protection</p>
+                </div>
+
+                <!-- Multi-Factor Authentication -->
+                <div class="text-center">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-yellow-500 to-orange-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12h6m-6 4h6m-8 4h10a2 2 0 002-2V6a2 2 0 00-2-2H7a2 2 0 00-2 2v16a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Multi-Factor Authentication</h3>
+                    <p class="text-gray-600">Adds extra layer of login security</p>
+                </div>
+
+                <!-- Voter Notifications -->
+                <div class="text-center">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-red-500 to-pink-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 00-5-5.917V4a2 2 0 10-4 0v1.083A6 6 0 004 11v3.159c0 .538-.214 1.055-.595 1.436L2 17h5m5 4a2 2 0 002-2H8a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Voter Notifications</h3>
+                    <p class="text-gray-600">Reminds users about upcoming polls</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Stats Section -->
+    <section class="py-16 px-4">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-black text-center text-gray-800 mb-12">Platform Statistics</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="text-4xl font-black text-cyan-600 mb-2" id="totalVotes">1,247</div>
+                    <div class="text-gray-600">Total Votes</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-black text-amber-600 mb-2" id="activeVoters">892</div>
+                    <div class="text-gray-600">Active Voters</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-black text-green-600 mb-2" id="activePolls">3</div>
+                    <div class="text-gray-600">Active Polls</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-black text-purple-600 mb-2">99.9%</div>
+                    <div class="text-gray-600">Uptime</div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div
+                            class="w-14 h-14 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-lg flex items-center justify-center">
+                            <svg class="w-12 w-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-black">VoteUnity</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4">Empowering democracy through secure and accessible voting technology.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#portals" class="text-gray-300 hover:text-white">Portals</a></li>
+                        <li><a href="#features" class="text-gray-300 hover:text-white">Features</a></li>
+                        <li><a href="#about" class="text-gray-300 hover:text-white">About</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Contact</h4>
+                    <ul class="space-y-2">
+                        <li class="text-gray-300">📧 support@voteunity.com</li>
+                        <li class="text-gray-300">📞 +91 1234567890</li>
+                        <li class="text-gray-300">🏢 567 Democracy St</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-300">&copy; 2024 VoteUnity. All rights reserved. Securing democracy, one vote at a
+                    time.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+
+        // Initialize demo data
+        function initializeDemoData() {
+            if (!localStorage.getItem('demoInitialized')) {
+                // Sample poll data
+                const sampleData = {
+                    polls: [
+                        {
+                            id: 'POLL001',
+                            title: 'Presidential Election 2024',
+                            description: 'Choose your preferred candidate for President',
+                            status: 'active',
+                            candidates: [
+                                { id: 1, name: 'Alice Johnson', party: 'Progressive Party', votes: 45, bio: 'Experienced leader focused on education and healthcare reform.' },
+                                { id: 2, name: 'Robert Smith', party: 'Unity Party', votes: 38, bio: 'Business leader committed to economic growth and job creation.' },
+                                { id: 3, name: 'Sarah Davis', party: 'Green Alliance', votes: 22, bio: 'Environmental advocate promoting sustainable development.' }
+                            ],
+                            totalVotes: 105
+                        }
+                    ],
+                    voters: 892,
+                    feedback: [
+                        {
+                            id: 1,
+                            voter: 'Anonymous',
+                            rating: 5,
+                            comment: 'Great voting experience!',
+                            timestamp: new Date().toISOString()
+                        },
+                        {
+                            id: 2,
+                            voter: 'Anonymous',
+                            rating: 4,
+                            comment: 'Easy to use interface.',
+                            timestamp: new Date().toISOString()
+                        }
+                    ]
+                };
+
+                localStorage.setItem('pollData', JSON.stringify(sampleData));
+                localStorage.setItem('totalVoters', '892');
+                localStorage.setItem('demoInitialized', 'true');
+            }
+        }
+
+        // Animate stats on page load
+        function animateStats() {
+            const stats = [
+                { id: 'totalVotes', target: 1247, duration: 2000 },
+                { id: 'activeVoters', target: 892, duration: 2500 },
+                { id: 'activePolls', target: 3, duration: 1500 }
+            ];
+
+            stats.forEach(stat => {
+                const element = document.getElementById(stat.id);
+                if (element) {
+                    let current = 0;
+                    const increment = stat.target / (stat.duration / 50);
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= stat.target) {
+                            current = stat.target;
+                            clearInterval(timer);
+                        }
+                        element.textContent = Math.floor(current).toLocaleString();
+                    }, 50);
+                }
+            });
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function () {
+            initializeDemoData();
+            animateStats();
+        });
+    </script>
+</body>
+
+</html>

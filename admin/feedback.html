@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Feedback - Admin Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Open Sans', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Montserrat', sans-serif; font-weight: 900; }
+        .gradient-bg { background: linear-gradient(135deg, rgba(8, 145, 178, 0.1) 0%, rgba(255, 255, 255, 1) 50%, rgba(217, 119, 6, 0.1) 100%); }
+    </style>
+</head>
+<body class="min-h-screen gradient-bg">
+    <!-- Navigation -->
+    <nav class="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-red-500 to-pink-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-black text-gray-800">VoteUnity</h1>
+                        <p class="text-xs text-gray-600">Admin Portal</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="home.html" class="text-blue-600 hover:text-blue-800 font-medium">← Back to Dashboard</a>
+                    <span class="text-gray-600 font-medium" id="adminName">Admin User</span>
+                    <button onclick="logout()" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition-colors">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="py-12 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h1 class="text-4xl font-black text-gray-800 mb-2">User Feedback</h1>
+                    <p class="text-gray-600">Review and manage feedback from voters and candidates</p>
+                </div>
+                <div class="flex gap-3">
+                    <button onclick="exportFeedback()" class="bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors">
+                        <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        Export Feedback
+                    </button>
+                    <button onclick="markAllAsRead()" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                        <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Mark All as Read
+                    </button>
+                </div>
+            </div>
+
+            <!-- Feedback Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-600">Total Feedback</p>
+                            <p class="text-2xl font-bold text-gray-900" id="totalFeedback">47</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-600">Unread</p>
+                            <p class="text-2xl font-bold text-gray-900" id="unreadFeedback">12</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-600">Positive</p>
+                            <p class="text-2xl font-bold text-gray-900" id="positiveFeedback">32</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 12l3-3 3 3m0 6l-3 3-3-3M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-600">Issues</p>
+                            <p class="text-2xl font-bold text-gray-900" id="issueFeedback">8</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="bg-white rounded-xl p-6 shadow-lg mb-8">
+                <div class="flex flex-col md:flex-row gap-4">
+                    <div class="flex-1">
+                        <input type="text" id="searchFeedback" placeholder="Search feedback by user, subject, or content..." 
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                    </div>
+                    <div class="flex gap-2">
+                        <select id="statusFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500">
+                            <option value="">All Status</option>
+                            <option value="unread">Unread</option>
+                            <option value="read">Read</option>
+                            <option value="replied">Replied</option>
+                        </select>
+                        <select id="typeFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500">
+                            <option value="">All Types</option>
+                            <option value="complaint">Complaint</option>
+                            <option value="suggestion">Suggestion</option>
+                            <option value="compliment">Compliment</option>
+                            <option value="technical">Technical Issue</option>
+                        </select>
+                        <select id="priorityFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500">
+                            <option value="">All Priority</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feedback List -->
+            <div class="space-y-4 mb-8" id="feedbackList">
+                <!-- Feedback items will be loaded here -->
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex justify-between items-center">
+                <div class="text-gray-600" id="feedbackCount">Showing 1-10 of 47 feedback items</div>
+                <div class="flex gap-2">
+                    <button onclick="previousPage()" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">Previous</button>
+                    <span class="px-4 py-2 bg-indigo-600 text-white rounded-lg" id="currentPage">1</span>
+                    <button onclick="nextPage()" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">Next</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reply Modal -->
+    <div id="replyModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-2xl w-full mx-4">
+            <h3 class="text-2xl font-black text-gray-800 mb-6">Reply to Feedback</h3>
+            <form id="replyForm">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Original Message</label>
+                    <div class="bg-gray-50 p-4 rounded-lg text-sm text-gray-700" id="originalMessage">
+                        <!-- Original message will be loaded here -->
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Your Reply</label>
+                    <textarea id="replyMessage" rows="6" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"></textarea>
+                </div>
+                <div class="flex gap-4">
+                    <button type="button" onclick="hideReplyModal()" class="flex-1 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">Cancel</button>
+                    <button type="submit" class="flex-1 bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">Send Reply</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let currentPageNum = 1;
+        const feedbackPerPage = 10;
+        let allFeedback = [];
+        let filteredFeedback = [];
+
+        // Demo feedback data
+        const demoFeedback = [
+            {
+                id: 'F001',
+                user: 'John Smith',
+                email: 'john.smith@email.com',
+                type: 'complaint',
+                priority: 'high',
+                subject: 'Unable to cast vote',
+                message: 'I tried to vote but the system kept showing an error message. Please help.',
+                status: 'unread',
+                date: '2024-01-20T10:30',
+                category: 'technical'
+            },
+            {
+                id: 'F002',
+                user: 'Sarah Johnson',
+                email: 'sarah.j@email.com',
+                type: 'suggestion',
+                priority: 'medium',
+                subject: 'Improve mobile interface',
+                message: 'The voting interface works well on desktop but could be improved for mobile users.',
+                status: 'read',
+                date: '2024-01-19T14:15',
+                category: 'ui'
+            },
+            {
+                id: 'F003',
+                user: 'Mike Davis',
+                email: 'mike.davis@email.com',
+                type: 'compliment',
+                priority: 'low',
+                subject: 'Great voting experience',
+                message: 'The voting process was smooth and user-friendly. Thank you!',
+                status: 'replied',
+                date: '2024-01-18T16:45',
+                category: 'general'
+            },
+            {
+                id: 'F004',
+                user: 'Emily Brown',
+                email: 'emily.brown@email.com',
+                type: 'complaint',
+                priority: 'high',
+                subject: 'Candidate information missing',
+                message: 'I could not find detailed information about some candidates before voting.',
+                status: 'unread',
+                date: '2024-01-17T09:20',
+                category: 'information'
+            },
+            {
+                id: 'F005',
+                user: 'David Wilson',
+                email: 'david.wilson@email.com',
+                type: 'suggestion',
+                priority: 'medium',
+                subject: 'Add email notifications',
+                message: 'It would be helpful to receive email notifications about poll status updates.',
+                status: 'read',
+                date: '2024-01-16T11:30',
+                category: 'notification'
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const adminName = sessionStorage.getItem('userName') || 'Admin User';
+            document.getElementById('adminName').textContent = adminName;
+            
+            allFeedback = demoFeedback;
+            filteredFeedback = [...allFeedback];
+            loadFeedback();
+            updateStats();
+            
+            // Search functionality
+            document.getElementById('searchFeedback').addEventListener('input', filterFeedback);
+            document.getElementById('statusFilter').addEventListener('change', filterFeedback);
+            document.getElementById('typeFilter').addEventListener('change', filterFeedback);
+            document.getElementById('priorityFilter').addEventListener('change', filterFeedback);
+            
+            // Form submission
+            document.getElementById('replyForm').addEventListener('submit', handleReplySubmit);
+        });
+
+        function loadFeedback() {
+            const container = document.getElementById('feedbackList');
+            const startIndex = (currentPageNum - 1) * feedbackPerPage;
+            const endIndex = startIndex + feedbackPerPage;
+            const pageFeedback = filteredFeedback.slice(startIndex, endIndex);
+            
+            container.innerHTML = pageFeedback.map(feedback => `
+                <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow border-l-4 ${getBorderColor(feedback.priority)}">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center">
+                                <span class="text-lg font-bold text-gray-600">${feedback.user.charAt(0)}</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-800">${feedback.user}</h3>
+                                <p class="text-sm text-gray-600">${feedback.email}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="px-2 py-1 text-xs rounded-full ${getTypeClass(feedback.type)}">${feedback.type}</span>
+                            <span class="px-2 py-1 text-xs rounded-full ${getPriorityClass(feedback.priority)}">${feedback.priority}</span>
+                            <span class="px-2 py-1 text-xs rounded-full ${getStatusClass(feedback.status)}">${feedback.status}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h4 class="text-md font-semibold text-gray-800 mb-2">${feedback.subject}</h4>
+                        <p class="text-gray-700">${feedback.message}</p>
+                    </div>
+                    
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-500">${formatDateTime(feedback.date)}</span>
+                        <div class="flex gap-2">
+                            <button onclick="replyToFeedback('${feedback.id}')" class="text-blue-600 hover:text-blue-800 text-sm font-medium">Reply</button>
+                            <button onclick="markAsRead('${feedback.id}')" class="text-green-600 hover:text-green-800 text-sm font-medium">Mark as Read</button>
+                            <button onclick="deleteFeedback('${feedback.id}')" class="text-red-600 hover:text-red-800 text-sm font-medium">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            updatePaginationInfo();
+        }
+
+        function getBorderColor(priority) {
+            switch(priority) {
+                case 'high': return 'border-red-500';
+                case 'medium': return 'border-yellow-500';
+                case 'low': return 'border-green-500';
+                default: return 'border-gray-300';
+            }
+        }
+
+        function getTypeClass(type) {
+            switch(type) {
+                case 'complaint': return 'bg-red-100 text-red-800';
+                case 'suggestion': return 'bg-blue-100 text-blue-800';
+                case 'compliment': return 'bg-green-100 text-green-800';
+                case 'technical': return 'bg-purple-100 text-purple-800';
+                default: return 'bg-gray-100 text-gray-800';
+            }
+        }
+
+        function getPriorityClass(priority) {
+            switch(priority) {
+                case 'high': return 'bg-red-100 text-red-800';
+                case 'medium': return 'bg-yellow-100 text-yellow-800';
+                case 'low': return 'bg-green-100 text-green-800';
+                default: return 'bg-gray-100 text-gray-800';
+            }
+        }
+
+        function getStatusClass(status) {
+            switch(status) {
+                case 'unread': return 'bg-yellow-100 text-yellow-800';
+                case 'read': return 'bg-blue-100 text-blue-800';
+                case 'replied': return 'bg-green-100 text-green-800';
+                default: return 'bg-gray-100 text-gray-800';
+            }
+        }
+
+        function formatDateTime(dateTimeString) {
+            const date = new Date(dateTimeString);
+            return date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        }
+
+        function filterFeedback() {
+            const searchTerm = document.getElementById('searchFeedback').value.toLowerCase();
+            const statusFilter = document.getElementById('statusFilter').value;
+            const typeFilter = document.getElementById('typeFilter').value;
+            const priorityFilter = document.getElementById('priorityFilter').value;
+            
+            filteredFeedback = allFeedback.filter(feedback => {
+                const matchesSearch = feedback.user.toLowerCase().includes(searchTerm) || 
+                                    feedback.subject.toLowerCase().includes(searchTerm) ||
+                                    feedback.message.toLowerCase().includes(searchTerm);
+                const matchesStatus = !statusFilter || feedback.status === statusFilter;
+                const matchesType = !typeFilter || feedback.type === typeFilter;
+                const matchesPriority = !priorityFilter || feedback.priority === priorityFilter;
+                return matchesSearch && matchesStatus && matchesType && matchesPriority;
+            });
+            
+            currentPageNum = 1;
+            loadFeedback();
+        }
+
+        function updateStats() {
+            const total = allFeedback.length;
+            const unread = allFeedback.filter(f => f.status === 'unread').length;
+            const positive = allFeedback.filter(f => f.type === 'compliment').length;
+            const issues = allFeedback.filter(f => f.type === 'complaint' || f.type === 'technical').length;
+            
+            document.getElementById('totalFeedback').textContent = total;
+            document.getElementById('unreadFeedback').textContent = unread;
+            document.getElementById('positiveFeedback').textContent = positive;
+            document.getElementById('issueFeedback').textContent = issues;
+        }
+
+        function updatePaginationInfo() {
+            const startIndex = (currentPageNum - 1) * feedbackPerPage + 1;
+            const endIndex = Math.min(currentPageNum * feedbackPerPage, filteredFeedback.length);
+            document.getElementById('feedbackCount').textContent = `Showing ${startIndex}-${endIndex} of ${filteredFeedback.length} feedback items`;
+            document.getElementById('currentPage').textContent = currentPageNum;
+        }
+
+        function previousPage() {
+            if (currentPageNum > 1) {
+                currentPageNum--;
+                loadFeedback();
+            }
+        }
+
+        function nextPage() {
+            const maxPages = Math.ceil(filteredFeedback.length / feedbackPerPage);
+            if (currentPageNum < maxPages) {
+                currentPageNum++;
+                loadFeedback();
+            }
+        }
+
+        function replyToFeedback(id) {
+            const feedback = allFeedback.find(f => f.id === id);
+            if (feedback) {
+                document.getElementById('originalMessage').textContent = feedback.message;
+                document.getElementById('replyMessage').value = '';
+                document.getElementById('replyModal').classList.remove('hidden');
+                document.getElementById('replyModal').classList.add('flex');
+                // Store feedback ID for form submission
+                document.getElementById('replyModal').setAttribute('data-feedback-id', id);
+            }
+        }
+
+        function hideReplyModal() {
+            document.getElementById('replyModal').classList.add('hidden');
+            document.getElementById('replyModal').classList.remove('flex');
+        }
+
+        function markAsRead(id) {
+            const feedback = allFeedback.find(f => f.id === id);
+            if (feedback && feedback.status === 'unread') {
+                feedback.status = 'read';
+                loadFeedback();
+                updateStats();
+            }
+        }
+
+        function deleteFeedback(id) {
+            if (confirm('Are you sure you want to delete this feedback?')) {
+                allFeedback = allFeedback.filter(f => f.id !== id);
+                filterFeedback();
+                updateStats();
+            }
+        }
+
+        function markAllAsRead() {
+            allFeedback.forEach(feedback => {
+                if (feedback.status === 'unread') {
+                    feedback.status = 'read';
+                }
+            });
+            loadFeedback();
+            updateStats();
+            alert('All feedback marked as read');
+        }
+
+        function handleReplySubmit(e) {
+            e.preventDefault();
+            const feedbackId = document.getElementById('replyModal').getAttribute('data-feedback-id');
+            const feedback = allFeedback.find(f => f.id === feedbackId);
+            
+            if (feedback) {
+                feedback.status = 'replied';
+                hideReplyModal();
+                loadFeedback();
+                updateStats();
+                alert('Reply sent successfully!');
+            }
+        }
+
+        function exportFeedback() {
+            alert('Export functionality would be implemented here');
+        }
+
+        function logout() {
+            sessionStorage.clear();
+            window.location.href = '../index.html';
+        }
+    </script>
+</body>
+</html>
